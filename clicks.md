@@ -1,0 +1,17 @@
+# Clicks and prerequisites
+
+Course raw material. **Click** = the explanation that made a concept land, in my own words, written the same day. **Needed first** = a prerequisite I found I was missing. These decide the chapter order.
+
+## Math must-have 1: matmul shapes
+
+### Needed first
+- **The lingo before the shapes** (10-20). Without the words "batched matmul", "einsum", "broadcast" and "carried through", I couldn't reason about batch dims. I prepped the vocabulary first, then the shapes made sense.
+- **Batch dims line up from the right** (10-21). This has to come before attention shapes make sense.
+
+### Clicks
+- (10-20) Every N-D matmul is a 2D matmul on the last two dims. Every leading dim is either carried through (matched in both) or broadcast (size 1 or missing, so it stretches).
+- (10-21) NumPy `.T` reverses ALL axes; on 2D arrays it only looks like a swap.
+- (10-21) A Q·Kᵀ entry [i, j] = dot(query i, key j) = how much token i attends to token j.
+- (10-21) A permutation matrix on the left swaps rows.
+- (10-22) `x @ W` with a 2D W applies the same W to every one of the B·T tokens. It's the same as `reshape(B*T, C) @ W`.
+- (10-22) `x @ x.T` on a 3D array can run without error and still be wrong (a silent bug). Always use `.mT` or `transpose(0, 2, 1)`.

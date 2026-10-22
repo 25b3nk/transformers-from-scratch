@@ -1,0 +1,48 @@
+# Transformers from scratch
+
+A decoder-only, character-level GPT trained on tiny Shakespeare. Built in NumPy first (attention, multi-head attention, LayerNorm, a hand-written backward pass), then ported to PyTorch (training, RoPE, sampling with a KV cache).
+
+Built from first principles: no AI coding assistance and no reference code until M7 passes.
+
+Spec: Transformer From Scratch — Problem Statement (private doc)
+
+This repo is also the raw material for a future blog series or short course. It keeps the drills, my wrong answers and what finally made things click, not only the finished code.
+
+## Progress
+
+| Part | Est. hours | Status |
+|------|-----------|--------|
+| Math must-have 1 · matmul shapes (batched, broadcasting) | — | Done 2026-10-22 |
+| Math must-have 2 · softmax and softmax + cross-entropy gradients (→ p − y) | — | Next |
+| Math must-have 3 · LayerNorm gradient | — | |
+| Math must-have 4 · why scale by √d_k | — | |
+| Math must-have 5 · softmax max-subtraction | — | |
+| Step 0 · architecture sketch from memory | — | |
+| M1 · softmax + scaled dot-product attention (NumPy) | 1.5–3 | |
+| M2 · multi-head attention vs `nn.MultiheadAttention` | 2–4 | |
+| M3 · LayerNorm, MLP, pre-norm block | 1.5–3 | |
+| M4 · backward pass + gradcheck | 6–12 | |
+| M5 · port to PyTorch + embeddings, LM head | 2–4 | |
+| M6 · train/eval loop, overfit one batch | 2–3 | |
+| M7 · full run, val loss < 1.7 | 2–5 | |
+| M8 · RoPE | 2–4 | |
+| M9 · sampling + KV cache | 3–5 | |
+
+The Step 0 sketch and all five math must-haves together are estimated at 4–7 h.
+
+## Layout
+
+| Path | What |
+|------|------|
+| `drills/NN-topic-problems.md` | Practice problems. Try these before opening the answers |
+| `drills/NN-topic-answers.md` | Verified answers, plus the wrong turns I took on the way |
+| `code/drills/` | NumPy checks for the drills |
+| `milestones/` | Code for M1–M9, one folder per milestone |
+| `mistakes.md` | Every wrong answer, each with one line on *why my rule was wrong* |
+| `clicks.md` | Explanations that made a concept land, plus prerequisites I found I was missing |
+
+## Working rules
+
+1. Do every problem on paper first, then check it in NumPy.
+2. A wrong answer gets a line in `mistakes.md` saying why my rule was wrong, not just the fix.
+3. Test with random inputs. All-ones inputs hide index bugs.
