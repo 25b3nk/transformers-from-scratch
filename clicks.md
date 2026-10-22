@@ -11,6 +11,7 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 ### Clicks
 - (10-21) Every N-D matmul is a 2D matmul on the last two dims. Every leading dim is either carried through (matched in both) or broadcast (size 1 or missing, so it stretches).
 - (10-21) **Dims line up from the right.** Compare the leading dims right to left. Each pair must be equal or have a 1, otherwise it's an error.
+- (10-21) **Full rule** (completed after the #7 mistake): (1) align shapes from the RIGHT, (2) each leading dim: carried through (equal) or broadcast (one is 1/missing) — else error, (3) 2D matmul on last two dims.
 - (10-21) **Einstein summation.** In einsum, letters name *axes*, not sizes. A letter in both inputs and the output is carried through. A letter missing from the output gets summed. That's why the query and key positions need different letters (i, j) even though both have size T: `bhid,bhjd->bhij`.
 - (10-21) NumPy `.T` reverses ALL axes; on 2D arrays it only looks like a swap.
 - (10-21) A Q·Kᵀ entry [i, j] = dot(query i, key j) = how much token i attends to token j.
