@@ -62,6 +62,8 @@ assert np.allclose(softmax(z), softmax(z+100))
 assert np.all(np.isfinite(softmax(np.array([1000., 1001., 1002., 1003.]))))
 assert np.isclose(np.sum(softmax(np.array([1000., 1001., 1002., 1003.]))), 1)
 
+assert np.isclose(np.sum(softmax(np.array([0, 0, 0, 0, -2000]))), 1)
+
 # Test ce_loss
 assert np.isclose(ce_loss(np.zeros(D), y), np.log(D))
 
