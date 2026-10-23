@@ -13,8 +13,8 @@ This repo is also the raw material for a future blog series or short course. It 
 | Part | Est. hours | Status |
 |------|-----------|--------|
 | Math must-have 1 · matmul shapes (batched, broadcasting) | — | Done 2026-10-22 |
-| Math must-have 2 · softmax and softmax + cross-entropy gradients (→ p − y) | — | Next |
-| Math must-have 3 · LayerNorm gradient | — | |
+| Math must-have 2 · softmax and softmax + cross-entropy gradients (→ p − y) | — | Done 2026-10-23 |
+| Math must-have 3 · LayerNorm gradient | — | Next |
 | Math must-have 4 · why scale by √d_k | — | |
 | Math must-have 5 · softmax max-subtraction | — | |
 | Step 0 · architecture sketch from memory | — | |
