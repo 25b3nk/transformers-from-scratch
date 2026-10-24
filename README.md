@@ -14,7 +14,8 @@ This repo is also the raw material for a future blog series or short course. It 
 |------|-----------|--------|
 | Math must-have 1 · matmul shapes (batched, broadcasting) | — | Done 2026-10-22 |
 | Math must-have 2 · softmax and softmax + cross-entropy gradients (→ p − y) | — | Done 2026-10-23 |
-| Math must-have 3 · LayerNorm gradient | — | Next |
+| Math must-have 3a · Jacobian + multivariable chain rule (needed first for 3) | — | In progress 2026-10-25 |
+| Math must-have 3 · LayerNorm gradient | — | In progress: x̂ Jacobian + chain-rule sum done, simplify + gradcheck left |
 | Math must-have 4 · why scale by √d_k | — | |
 | Math must-have 5 · softmax max-subtraction | — | TODO from must-have 2: `ce_loss` gives NaN when a non-target `p_i` underflows (`0 * log(0)`); fix with log-softmax in `code/drills/02_softmax.py` and assert `np.isfinite(ce_loss(z, y))` for `z = [0, 0, 0, 0, -2000]` |
 | Step 0 · architecture sketch from memory | — | |

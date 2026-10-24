@@ -18,3 +18,8 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 - (10-21) A permutation matrix on the left swaps rows.
 - (10-22) `x @ W` with a 2D W applies the same W to every one of the B·T tokens. It's the same as `reshape(B*T, C) @ W`.
 - (10-22) `x @ x.T` on a 3D array can run without error and still be wrong (a silent bug). Always use `.mT` or `transpose(0, 2, 1)`.
+
+## Math must-have 3: LayerNorm gradient
+
+### Needed first
+- **Jacobian + multivariable chain rule** (10-25). Got stuck combining the i == j and i != j cases of ∂x̂ᵢ/∂x_j, and on why ∂L/∂x_j is a sum over i. Needed: what a Jacobian is, why backprop sums down one column, and why elementwise ops (γ ⊙ x̂ + β) have no sum. Added as must-have 3a.
