@@ -27,6 +27,7 @@ Bhaskar's learning repo. It builds a char-level GPT from scratch (NumPy, then Py
 - **Missing prerequisite found** → append to `clicks.md` under `Needed first:`. These entries decide the course's chapter order.
 - **New drill set** → `drills/NN-topic-problems.md` holds problems only. `drills/NN-topic-answers.md` holds the verified answers. Keep them apart so a learner can try the problems first.
 - **Milestone or must-have done** → update the README progress table, tick the item in the spec doc, and add one line to the `_tracking` session log.
+- **End of every session** → append a row to the spec doc's "Progress log" table (Date · Item · What broke / what clicked), the same day. Use the Claude Docs tools (`read` the doc, `view` the table, `insert` a row at the table end); never web-fetch the link. This step is easy to miss, so check it before closing the session.
 
 ## Not yet
 
