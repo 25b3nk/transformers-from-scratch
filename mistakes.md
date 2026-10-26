@@ -4,6 +4,7 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## Math must-have 1: matmul shapes
 
+- 2026-10-26 · drill 03 #2 · Wrote J = [2, −4, 6] for elementwise x² → *I wrote only the diagonal, as a vector.* f: ℝ³ → ℝ³ has a 3 × 3 J: diag(2, −4, 6), zeros off the diagonal.
 - 2026-10-24 · must-have 3 · Wrote ∂L/∂x_j = (1/aD) Σ_j g γ_i (…) → *I mixed up the fixed index and the summed index.* j is fixed (it's the output gradient's index), so sum over i, and every factor of path i takes i: gᵢγᵢ.
 - 2026-10-24 · must-have 3 · Off-diagonal ∂x̂ᵢ/∂x_j used x̂² → *I copied the diagonal case.* For i ≠ j the term is x̂ᵢx̂ⱼ.
 - 2026-10-24 · must-have 3 · ∂σ²/∂x_j had an extra −σ² → *the idea (every term depends on x_j through μ) was right, but I added up the i ≠ j terms wrong.* Σ(xᵢ − μ) = 0, so the answer is 2(x_j − μ)/D.

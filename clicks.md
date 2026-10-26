@@ -23,3 +23,8 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 
 ### Needed first
 - **Jacobian + multivariable chain rule** (10-25). Got stuck combining the i == j and i != j cases of ∂x̂ᵢ/∂x_j, and on why ∂L/∂x_j is a sum over i. Needed: what a Jacobian is, why backprop sums down one column, and why elementwise ops (γ ⊙ x̂ + β) have no sum. Added as must-have 3a.
+
+## Math must-have 3a: Jacobian + multivariable chain rule
+
+### Clicks
+- (10-26) Drill 03 #2: elementwise x² is just f1 = x1², f2 = x2², f3 = x3². Each fᵢ has only its own xᵢ, so J is a 3 × 3 diagonal matrix, diag(2x₁, 2x₂, 2x₃), not a vector.
