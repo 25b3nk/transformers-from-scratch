@@ -49,7 +49,7 @@ Not logged here.
   - (b): the intermediate Dᵀg is 1000×1, about 10⁶ muls, plus 10⁶ for Aᵀ(·).
   - Because D is diagonal, Dᵀg = 2h ⊙ g takes only 1000 muls. Backprop never stores D as a matrix, only h.
 - **In my own words:**
-  - Click: always line up the matrices in the reverse order of gradients at L -> y -> h -> x. If I write the y in terms of y1, y2, etc, where y1 is a function of xi, and then try to find the jacobian where J[i,j] = dy_i/dx_j, this is the trick to find jacobian
+  - Click: always line up the matrices in the reverse order of gradients at L -> y -> h -> x. If I write the y in terms of y1, y2, etc, where y1 is a function of xi, and then try to find the jacobian where J[i,j] = dy_i/dx_j, this is the trick to find jacobian. The transpose of jacobian is because dL/dxj = Sum of (g_i * dy_i/dx_j) over i.
   - Why backprop goes in order (b): due to lesser number of multiplications involved when a lower dimension multiplies first, which is g
   - What still feels shaky: the transpose part in jacobian before multiplying
 - Mistakes made along the way:
