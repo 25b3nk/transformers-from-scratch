@@ -31,6 +31,9 @@ This repo is also the raw material for a future blog series or short course. It 
 
 The Step 0 sketch and all five math must-haves together are estimated at 4–7 h.
 
+**Extensions (after M9, not in the estimate):**
+- Gated DeltaNet (linear attention) in place of softmax attention: a fixed-size state per head, updated by the delta rule and a Mamba2-style decay gate. Compare it against the M9 KV cache. Source: [Raschka, LLMs from scratch, ch04 §08](https://sebastianraschka.com/llms-from-scratch/ch04/08_deltanet/). The other stretch goals are in the spec.
+
 ## Layout
 
 | Path | What |
