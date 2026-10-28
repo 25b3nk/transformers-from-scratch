@@ -48,7 +48,10 @@ Not logged here.
   - (a): the intermediate AᵀDᵀ is 1000×1000, about 10⁹ muls, plus 10⁶ to apply it to g.
   - (b): the intermediate Dᵀg is 1000×1, about 10⁶ muls, plus 10⁶ for Aᵀ(·).
   - Because D is diagonal, Dᵀg = 2h ⊙ g takes only 1000 muls. Backprop never stores D as a matrix, only h.
-- Takeaway: the loss is a scalar, so g is a vector. Going right to left keeps every intermediate a vector, and you never form a matrix-matrix product.
+- **In my own words** (to fill in):
+  - Click:
+  - Why backprop goes in order (b):
+  - What still feels shaky:
 - Mistakes made along the way:
   - Wrote ∂L/∂x = Jᵀ, dropping g. A gradient is a vector, not a matrix.
   - Wrote ∂y/∂h = 2h. That is a vector, not the Jacobian diag(2h).
