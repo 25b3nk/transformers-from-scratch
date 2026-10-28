@@ -57,3 +57,19 @@ Not logged here.
   - Wrote ∂y/∂h = 2h. That is a vector, not the Jacobian diag(2h).
   - Put an extra transpose in (a)'s order expression.
   - Wrote Dg instead of Dᵀg. This is harmless here only because D is diagonal.
+
+**10.** Diagonal vs dense Jacobian. Worked 2026-10-29: 5/6 right on the first try. The test for each: write yᵢ out, then check which xⱼ it depends on.
+
+| Op | yᵢ | J | Why |
+|----|----|---|-----|
+| ReLU | max(0, xᵢ) | diagonal | yᵢ depends only on xᵢ |
+| softmax | e^{xᵢ} / Σⱼ e^{xⱼ} | dense | the denominator uses every xⱼ |
+| x − mean(x) | xᵢ − (1/n)Σⱼ xⱼ | dense | the mean uses every xⱼ (see #8) |
+| γ ⊙ x + β | γᵢxᵢ + βᵢ | diagonal | elementwise, so only xᵢ (see #7) |
+| Ax | Σⱼ Aᵢⱼxⱼ | dense | J = A, which mixes all xⱼ in general. It is diagonal only if A is |
+| x / ‖x‖ | xᵢ / √(Σⱼ xⱼ²) | dense | the norm in the denominator uses every xⱼ |
+
+- Mistake: first called x / ‖x‖ diagonal because it "looks elementwise." Fixed by writing out y₁ = x₁ / √(x₁² + x₂²) with x = (3, 4).
+- **In my own words:**
+  - Click:
+  - What still feels shaky:
