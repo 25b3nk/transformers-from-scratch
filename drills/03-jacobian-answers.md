@@ -71,5 +71,5 @@ Not logged here.
 
 - Mistake: first called x / ‖x‖ diagonal because it "looks elementwise." Fixed by writing out y₁ = x₁ / √(x₁² + x₂²) with x = (3, 4).
 - **In my own words:**
-  - Click:
-  - What still feels shaky:
+  - Click: if y_i depends only on x_i, then the jacobian is diagonal else not diagonal
+  - What still feels shaky: need to check dependency without assuming things whether any part of equation has dependencies from other indices of x
