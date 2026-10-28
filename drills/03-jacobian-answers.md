@@ -33,3 +33,24 @@ Not logged here.
 - ∂L/∂x = Jᵀg = **[3, 0, −3]**.
 - Why g comes back unchanged: J is symmetric, so Jᵀg = g − mean(g)·𝟙, and mean(g) = 0 here.
 - Takeaway: the backward pass of mean-centering is mean-centering g. This shows up again in the LayerNorm backward pass.
+
+## Level 3
+
+**9.** x ∈ ℝ³ → h = Ax → y = h² (elementwise) → L, with A = [[1, 2, 0], [0, −1, 3]], x = (1, 1, 1), g = (1, 1). Worked on paper 2026-10-28. The NumPy check is pending (#11).
+- Forward: h = (x₁ + 2x₂, −x₂ + 3x₃) = (3, 2).
+- Local Jacobians: ∂h/∂x = A (2×3). ∂y/∂h = D = diag(2h) = [[2h₁, 0], [0, 2h₂]] = [[6, 0], [0, 4]] (2×2). It is diagonal because each yᵢ depends only on its own hᵢ.
+- **(a) Total Jacobian.** J = ∂y/∂x = D·A = [[2(x₁ + 2x₂), 4(x₁ + 2x₂), 0], [0, −2(−x₂ + 3x₃), 6(−x₂ + 3x₃)]] = [[6, 12, 0], [0, −4, 12]] at x = (1, 1, 1). Then ∂L/∂x = Jᵀg = **[6, 8, 12]**, which is the column sums of J because g = (1, 1).
+- **(b) Step by step.** ∂L/∂h = Dᵀg = (6, 4). Then ∂L/∂x = Aᵀ(6, 4) = **[6, 8, 12]**. Same answer.
+- Order of multiplication:
+  - (a) is (AᵀDᵀ)g. It multiplies Jacobian × Jacobian first, then applies the result to g.
+  - (b) is Aᵀ(Dᵀg). It only multiplies a Jacobian by a vector, carrying the vector backward. This is a vector-Jacobian product.
+- Why backprop uses (b): cost. With x, h, y all 1000-dim:
+  - (a): the intermediate AᵀDᵀ is 1000×1000, about 10⁹ muls, plus 10⁶ to apply it to g.
+  - (b): the intermediate Dᵀg is 1000×1, about 10⁶ muls, plus 10⁶ for Aᵀ(·).
+  - Because D is diagonal, Dᵀg = 2h ⊙ g takes only 1000 muls. Backprop never stores D as a matrix, only h.
+- Takeaway: the loss is a scalar, so g is a vector. Going right to left keeps every intermediate a vector, and you never form a matrix-matrix product.
+- Mistakes made along the way:
+  - Wrote ∂L/∂x = Jᵀ, dropping g. A gradient is a vector, not a matrix.
+  - Wrote ∂y/∂h = 2h. That is a vector, not the Jacobian diag(2h).
+  - Put an extra transpose in (a)'s order expression.
+  - Wrote Dg instead of Dᵀg. This is harmless here only because D is diagonal.
