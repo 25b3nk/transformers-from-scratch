@@ -36,7 +36,7 @@ Not logged here.
 
 ## Level 3
 
-**9.** x ∈ ℝ³ → h = Ax → y = h² (elementwise) → L, with A = [[1, 2, 0], [0, −1, 3]], x = (1, 1, 1), g = (1, 1). Worked on paper 2026-10-28. The NumPy check is pending (#11).
+**9.** x ∈ ℝ³ → h = Ax → y = h² (elementwise) → L, with A = [[1, 2, 0], [0, −1, 3]], x = (1, 1, 1), g = (1, 1). Worked on paper 2026-10-28. NumPy-verified 2026-10-29 (#11).
 - Forward: h = (x₁ + 2x₂, −x₂ + 3x₃) = (3, 2).
 - Local Jacobians: ∂h/∂x = A (2×3). ∂y/∂h = D = diag(2h) = [[2h₁, 0], [0, 2h₂]] = [[6, 0], [0, 4]] (2×2). It is diagonal because each yᵢ depends only on its own hᵢ.
 - **(a) Total Jacobian.** J = ∂y/∂x = D·A = [[2(x₁ + 2x₂), 4(x₁ + 2x₂), 0], [0, −2(−x₂ + 3x₃), 6(−x₂ + 3x₃)]] = [[6, 12, 0], [0, −4, 12]] at x = (1, 1, 1). Then ∂L/∂x = Jᵀg = **[6, 8, 12]**, which is the column sums of J because g = (1, 1).
@@ -73,3 +73,16 @@ Not logged here.
 - **In my own words:**
   - Click: if y_i depends only on x_i, then the jacobian is diagonal else not diagonal
   - What still feels shaky: need to check dependency without assuming things whether any part of equation has dependencies from other indices of x
+
+## Level 4
+
+**11.** `numerical_jacobian(f, x, h=1e-5)` in `code/drills/03_layernorm.py`. Worked 2026-10-29.
+- Central differences, one column per input: J[:, j] = (f(x + h·eⱼ) − f(x − h·eⱼ)) / 2h. The number of rows m comes from calling f(x) once.
+- Verified: at the given points, #2 diag(2, −4, 6) at (1, −2, 3), #3 [[2, 1, 0], [0, 1, 1], [2, 0, 0]] at (1, 2, 3), #4 I − (1/3)𝟙𝟙ᵀ, and #9 [[6, 12, 0], [0, −4, 12]] at (1, 1, 1) all match the paper answers. Then each analytic J (as a function of x) is asserted with `np.allclose` against the numerical J at a random x.
+- Mistakes made along the way:
+  - Passed f as a matrix (`f @ x`, `f.shape[0]`). That only works for linear f. f has to be a callable.
+  - Applied 1/(2h) to the perturbed *inputs* instead of the output difference. The #1 test passed anyway because f was linear.
+  - Integer x: `x_plus[j] += 1e-5` truncates silently, so J came out as garbage (about 5·10⁴). Fixed inside the function with `x.astype(float)`, not at the call site.
+  - Wrote J[i] for the column, then J[j]. Both select a row in NumPy; a column is J[:, j].
+  - Analytic #2 written as `2*x` (a vector) again, instead of diag(2x). Analytic #3 row 1 written as [1, 1, 0] instead of [0, 1, 1].
+  - Checked #3 at #2's point (1, −2, 3) instead of (1, 2, 3).

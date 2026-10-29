@@ -4,6 +4,11 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## Math must-have 1: matmul shapes
 
+- 2026-10-29 · drill 03 #11 · Passed f as a matrix (`f @ x`, `f.shape[0]`) → *I thought of f as data, but it's a function of x.* Only linear maps are matrices, and #2, #3, #9 aren't linear.
+- 2026-10-29 · drill 03 #11 · Scaled the perturbed inputs by 1/(2h) → *I put the divide on the input instead of on the output difference.* It passed the linear #1 test by accident.
+- 2026-10-29 · drill 03 #11 · An integer x gave J ≈ 5·10⁴ → *I assumed `+= 1e-5` works on any array, but an int array truncates it silently.* Fix it inside the function, not at the call site.
+- 2026-10-29 · drill 03 #11 · Wrote J[i], then J[j], for a column → *I thought the index name picks the axis, but J[k] is always a row.* A column is J[:, j].
+- 2026-10-29 · drill 03 #11 · Analytic #2 J written as `2*x`, a vector, again (same mistake as 10-26) → *I wrote only the diagonal.* It is diag(2x).
 - 2026-10-26 · drill 03 #2 · Wrote J = [2, −4, 6] for elementwise x² → *I wrote only the diagonal, as a vector.* f: ℝ³ → ℝ³ has a 3 × 3 J: diag(2, −4, 6), zeros off the diagonal.
 - 2026-10-24 · must-have 3 · Wrote ∂L/∂x_j = (1/aD) Σ_j g γ_i (…) → *I mixed up the fixed index and the summed index.* j is fixed (it's the output gradient's index), so sum over i, and every factor of path i takes i: gᵢγᵢ.
 - 2026-10-24 · must-have 3 · Off-diagonal ∂x̂ᵢ/∂x_j used x̂² → *I copied the diagonal case.* For i ≠ j the term is x̂ᵢx̂ⱼ.
