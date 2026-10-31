@@ -4,6 +4,12 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## Math must-have 1: matmul shapes
 
+- 2026-10-31 · must-have 3 · Moved −1/(Ns) out as 1/s and kept the bracket as it was (needed a hint) → *the minus sign was dropped while pulling out the 1/N.* It's (−1/s)[…].
+- 2026-10-31 · must-have 3 · Vector form tried as g(1 − N), then (g·x̂)(x̂ + 𝟙), then (g·(x̂ + 𝟙))x̂ → *g·𝟙 got treated as the vector g, then attached to the wrong vector.* g·𝟙 = Σgᵢ is a scalar, so the term is (g·𝟙)𝟙: the same number in every entry.
+- 2026-10-31 · must-have 3 · Wrote Σᵢ[gᵢx̂ᵢx̂ⱼ + 1] (needed a hint) → *the +1 lost its gᵢ.* gᵢ(1 + x̂ᵢx̂ⱼ) expands to gᵢ + gᵢx̂ᵢx̂ⱼ, so that term sums to Σgᵢ, not N.
+- 2026-10-31 · must-have 3 · Expanded the sum to (−1/(Ns))[Σgᵢx̂ᵢx̂ⱼ + gⱼ], then [… − Ngⱼ] → *the −1 term was mixed up with the δᵢⱼ term.* δᵢⱼ picks out gⱼ (giving Ngⱼ), but the −1 hits every i, so it gives Σᵢgᵢ.
+- 2026-10-31 · must-have 3 · First ∂x̂ᵢ/∂xⱼ = (1/s)[(δᵢⱼ − μ) − (2/N)x̂ᵢx̂ⱼ] → *wrote μ where ∂μ/∂xⱼ = 1/N belongs, and kept the 2 from ∂σ²/∂xⱼ.* The 1/(2s) from differentiating √ cancels the 2, which gives (1/(Ns))[Nδᵢⱼ − 1 − x̂ᵢx̂ⱼ].
+
 - 2026-10-29 · drill 03 #11 · Passed f as a matrix (`f @ x`, `f.shape[0]`) → *I thought of f as data, but it's a function of x.* Only linear maps are matrices, and #2, #3, #9 aren't linear.
 - 2026-10-29 · drill 03 #11 · Scaled the perturbed inputs by 1/(2h) → *I put the divide on the input instead of on the output difference.* It passed the linear #1 test by accident.
 - 2026-10-29 · drill 03 #11 · An integer x gave J ≈ 5·10⁴ → *I assumed `+= 1e-5` works on any array, but an int array truncates it silently.* Fix it inside the function, not at the call site.

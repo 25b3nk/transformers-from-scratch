@@ -23,6 +23,12 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 
 ### Needed first
 - **Jacobian + multivariable chain rule** (10-25). Got stuck combining the i == j and i != j cases of ∂x̂ᵢ/∂x_j, and on why ∂L/∂x_j is a sum over i. Needed: what a Jacobian is, why backprop sums down one column, and why elementwise ops (γ ⊙ x̂ + β) have no sum. Added as must-have 3a.
+- **What "symmetric matrix" means** (10-31). J = Jᵀ, so Jᵢⱼ = Jⱼᵢ. I had to ask before I could answer whether ∂x̂/∂x is symmetric.
+
+### Clicks
+- (10-31) The ∂x̂/∂x matrix is symmetric: ∂x̂ᵢ/∂xⱼ = ∂x̂ⱼ/∂xᵢ, so Jᵀg = Jg.
+- (10-31) In Σⱼ ∂L/∂xⱼ, the inner sum over i doesn't depend on the outer sum over j, so I can factor it out. What's left is mean(x̂) = 0 (I asked for this), so the summation is zero.
+- (10-31) −N·gⱼ becomes −N·g in vector form, and the outer scaling can happen over the final vector.
 
 ## Math must-have 3a: Jacobian + multivariable chain rule
 
