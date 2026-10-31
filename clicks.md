@@ -29,6 +29,7 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 - (10-31) The ∂x̂/∂x matrix is symmetric: ∂x̂ᵢ/∂xⱼ = ∂x̂ⱼ/∂xᵢ, so Jᵀg = Jg.
 - (10-31) In Σⱼ ∂L/∂xⱼ, the inner sum over i doesn't depend on the outer sum over j, so I can factor it out. What's left is mean(x̂) = 0 (I asked for this), so the summation is zero.
 - (10-31) −N·gⱼ becomes −N·g in vector form, and the outer scaling can happen over the final vector.
+- (10-31) "Layer" norm is named for the forward pass, not the zero-sum gradient. Each token is normalized over its own N features (the layer's hidden dim), unlike BatchNorm, which normalizes each feature across the batch. The zero-sum gradient comes from the "norm" part: subtracting μ makes x̂ blind to a constant added to every xⱼ, so the loss is too, and the gradient has no 𝟙 component (Σⱼ ∂L/∂xⱼ = 0). Any mean-subtracting op has this property (drill 03 #4 too).
 
 ## Math must-have 3a: Jacobian + multivariable chain rule
 
