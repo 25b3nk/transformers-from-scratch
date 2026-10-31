@@ -1,6 +1,6 @@
 # Must-have 3: LayerNorm gradient derivation
 
-Re-derived on paper on 2026-10-31 (the 10-24 notes weren't to hand). Each step was checked as right or wrong during the session. **Not yet NumPy-verified**: the gradcheck is next.
+Re-derived on paper on 2026-10-31 (the 10-24 notes weren't to hand). Each step was checked as right or wrong during the session. The ∂x̂/∂x Jacobian (piece 3) was NumPy-verified on 2026-10-31 against `numerical_jacobian`. The simplified ∂L/∂x isn't verified yet.
 
 Convention: J[i, j] = ∂x̂ᵢ/∂xⱼ. Upstream g = ∂L/∂x̂, so γ is already folded into g.
 
@@ -37,7 +37,7 @@ Convention: J[i, j] = ∂x̂ᵢ/∂xⱼ. Upstream g = ∂L/∂x̂, so γ is alre
 
 ## Next (code, `code/drills/03_layernorm.py`)
 
-1. `layernorm(x)`, without γ and β.
-2. Analytic ∂x̂/∂x matches `numerical_jacobian`.
-3. Simplified ∂L/∂x equals `J.T @ g` for a random g.
-4. Assert J is symmetric and that the gradient sums to 0.
+1. ~~`layernorm(x)`, without γ and β~~ (done 10-31, mean ≈ 0 and var ≈ 1 asserted)
+2. ~~Analytic ∂x̂/∂x matches `numerical_jacobian`~~ (done 10-31, `layernorm_jacobian`, loop version)
+3. Assert J is symmetric (seen by eye on 10-31, not asserted yet).
+4. `layernorm_backward(x, g)` with the simplified formula: it equals `J.T @ g` for a random g and sums to 0.

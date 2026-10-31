@@ -48,3 +48,33 @@ x = np.random.randn(3)
 an_jacobian = lambda x: np.array([[2*(x[0] + 2*x[1]), 4*(x[0] + 2*x[1]), 0],
                                   [0, -2*(-x[1] + 3*x[2]), 6*(-x[1] + 3*x[2])]])
 assert np.allclose(numerical_jacobian(f, x), an_jacobian(x))
+
+eps = 1e-10
+
+def layernorm(x):
+    mu = np.mean(x)
+    s = np.var(x)
+    x_cap = (x - mu) * 1. / ((s + eps) ** 0.5)
+    return x_cap
+
+x = np.random.randn(5,)
+y = layernorm(x)
+assert np.isclose(np.mean(y), 0)
+assert np.isclose(np.var(y), 1)
+
+def layernorm_jacobian(x):
+    N = x.shape[0]
+    J = np.zeros((N, N))
+    x_cap = layernorm(x)
+    s = np.var(x)
+    for i in range(N):
+        for j in range(N):
+            delta = 0
+            if i == j:
+                delta = 1
+            J[i,j] = (1. / (N*((s + eps) ** 0.5))) * (N*delta - 1 - x_cap[i]*x_cap[j])
+    return J
+
+J1 = numerical_jacobian(layernorm, x)
+J2 = layernorm_jacobian(x)
+assert np.allclose(J1, J2)
