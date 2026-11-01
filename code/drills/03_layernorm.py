@@ -53,8 +53,9 @@ eps = 1e-10
 
 def layernorm(x):
     mu = np.mean(x)
-    s = np.var(x)
-    x_cap = (x - mu) * 1. / ((s + eps) ** 0.5)
+    var = np.var(x)
+    s = (var + eps) ** 0.5
+    x_cap = (x - mu) * 1. / s
     return x_cap
 
 x = np.random.randn(5,)
@@ -75,6 +76,24 @@ def layernorm_jacobian(x):
             J[i,j] = (1. / (N*((s + eps) ** 0.5))) * (N*delta - 1 - x_cap[i]*x_cap[j])
     return J
 
+def layernorm_backward(x, g):
+    # ∂L/∂x = (−1/s)[(g·x̂)x̂/N + mean(g)𝟙 − g]
+    var = np.var(x)
+    s = (var + eps) ** 0.5
+    N = x.shape[0]
+    x_cap = layernorm(x)
+    mean_g = np.mean(g) * np.ones(g.shape)
+    return (-1/s) * ( np.sum(g * x_cap) * x_cap * 1. / N + mean_g - g )
+
+x = np.random.randn(5,)
+g = np.random.randn(5,)
+
 J1 = numerical_jacobian(layernorm, x)
 J2 = layernorm_jacobian(x)
 assert np.allclose(J1, J2)
+assert np.allclose(J2, J2.transpose())
+
+grad1 = J2.transpose() @ g
+grad2 = layernorm_backward(x, g)
+assert np.allclose(grad1, grad2)
+assert np.isclose(0, np.sum(grad2))
