@@ -13,7 +13,7 @@ This repo is also the raw material for a future blog series or short course. It 
 | Part | Est. hours | Status |
 |------|-----------|--------|
 | Math must-have 1 · matmul shapes (batched, broadcasting) | — | Done 2026-10-22 |
-| Math must-have 2 · softmax and softmax + cross-entropy gradients (→ p − y) | — | Done 2026-10-23 |
+| Math must-have 2 · softmax and softmax + cross-entropy gradients (→ p − y) | — | Done 2026-10-23; Jacobian write-up `drills/02-softmax-derivation.md` 2026-11-02 |
 | Math must-have 3a · Jacobian + multivariable chain rule (needed first for 3) | — | Done 2026-10-29: drill 03 #1–11, paper + `numerical_jacobian` check |
 | Math must-have 3 · LayerNorm gradient | — | Done 2026-11-01: derived + simplified on paper (`drills/03-layernorm-derivation.md`); ∂x̂/∂x gradchecked, symmetric; `layernorm_backward` matches Jᵀg and sums to 0 (`code/drills/03_layernorm.py`) |
 | Math must-have 4 · why scale by √d_k | — | Done 2026-11-02: Var(q·k) = d_k derived on paper; `code/drills/04_sqrt_dk.py` asserts Var = d_k unscaled and 1 scaled at d_k 16/64/256 (N = 100k, rtol 0.016 ≈ 3σ, 0/50 flaky, catches a 5% error); softmax saturation shown at d_k = 512 |
