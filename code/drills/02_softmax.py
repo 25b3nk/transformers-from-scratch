@@ -5,7 +5,7 @@ No, NumPy does not do the derivation. You already did that on paper. NumPy does 
 
 1. Analytic gradient: plug your derived formula into code: softmax(z) - y.
 2. Numeric gradient: estimate the slope from the definition of a derivative. Nudge one logit up and down by a tiny ε and see how the loss changes:
-   (L(z + ε·e_j) − L(z − ε·e_j)) / (2ε)
+   (L(z + ε·e_j) - L(z - ε·e_j)) / (2ε)
    Here e_j is the vector with 1 at position j and 0 elsewhere. Repeat for every j.
 
 Both are plain NumPy: np.exp, np.log, np.sum, and a loop over j. No autodiff.

@@ -4,6 +4,11 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## Math must-have 1: matmul shapes
 
+- 2026-11-02 · must-have 4 · Fixed a flaky rtol by changing N, d_k and rtol together (10×N with 10×d, then N = 1M with rtol 0.06) → *I stacked fixes without re-checking what the test still tests.* Scaling d moved the test points off my predictions, and N = 1M with rtol 0.06 is ~40σ, too loose to catch a 5% bug. Change one knob, then re-derive the tolerance.
+- 2026-11-02 · must-have 4 · `np.allclose(out2, 1)` on the scaled scores → *I compared the array to the predicted variance instead of computing the variance.* Every one of 10k N(0, 1) scores had to be within 4% of 1. The prediction was about `np.var(out2)`, a single number.
+- 2026-11-02 · must-have 4 · Wrote `np.isclose(var, d, rtol=...)` with no `assert` → *I treated computing the check as checking.* The bool was thrown away, so the test could never fail (same trap as printing). Make the test fail on purpose once to prove it can.
+- 2026-11-02 · must-have 4 · First script had N = 1000 pairs at d = 10000 → *I mixed up sample count and vector length.* N = how many (q, k) experiments (only sets accuracy); d_k = the vector length (sets the expected answer).
+- 2026-11-02 · must-have 4 · √512 = 4√2 → *arithmetic slip factoring 512.* 512 = 256 · 2, so 16√2 ≈ 22.6. Sanity check caught it: Var grew 8×, so std can't shrink below 8.
 - 2026-10-31 · must-have 3 · Moved −1/(Ns) out as 1/s and kept the bracket as it was (needed a hint) → *the minus sign was dropped while pulling out the 1/N.* It's (−1/s)[…].
 - 2026-10-31 · must-have 3 · Vector form tried as g(1 − N), then (g·x̂)(x̂ + 𝟙), then (g·(x̂ + 𝟙))x̂ → *g·𝟙 got treated as the vector g, then attached to the wrong vector.* g·𝟙 = Σgᵢ is a scalar, so the term is (g·𝟙)𝟙: the same number in every entry.
 - 2026-10-31 · must-have 3 · Wrote Σᵢ[gᵢx̂ᵢx̂ⱼ + 1] (needed a hint) → *the +1 lost its gᵢ.* gᵢ(1 + x̂ᵢx̂ⱼ) expands to gᵢ + gᵢx̂ᵢx̂ⱼ, so that term sums to Σgᵢ, not N.

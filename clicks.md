@@ -35,3 +35,14 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 
 ### Clicks
 - (10-26) Drill 03 #2: elementwise x² is just f1 = x1², f2 = x2², f3 = x3². Each fᵢ has only its own xᵢ, so J is a 3 × 3 diagonal matrix, diag(2x₁, 2x₂, 2x₃), not a vector.
+
+## Math must-have 4: why scale by √d_k
+
+### Needed first
+- **Expectation = mean** (11-02). Had to ask whether E[qᵢ] = 0 because "mean is 0". The E[·] notation needs naming before the variance derivation.
+- **When variances add** (11-02). Needed a hint for Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y), with Cov = 0 for independent terms. Independence is used twice: E[XY] = E[X]E[Y] and Var(sum) = sum of Vars.
+- **Sampling noise of an estimate** (11-02). Needed σ, 3σ and rtol before writing statistical asserts: a sample variance from N draws wobbles by about √(2/N) (relative), noise shrinks like 1/√N, and rtol ≈ 3σ keeps false fails ~0.3%. Comes back in gradchecks and loss noise.
+
+### Clicks
+- (11-02) In my words: the variance of the inner product q·k is d_k, the dimension of the vectors. Because of this the max score is high, and softmax pushes it close to 1. The softmax Jacobian goes to zero for the winner as well as the losers, so we get vanishing gradients. So we reduce the variance back to 1 by dividing by √d_k.
+- (11-02) N is the number of experiments, not part of the attention math. One (q, k) pair gives one score; you need many to measure a variance.
