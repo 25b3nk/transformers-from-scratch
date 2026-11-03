@@ -4,6 +4,13 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## Math must-have 1: matmul shapes
 
+- 2026-11-03 · must-have 5 · Wrote logsumexp as `np.log(np.sum(np.exp(z)))` after already subtracting m outside → *I shifted outside the log but not inside it.* That brings back overflow and makes every log pᵢ off by m (it only looked right because m = 0). It must be `np.exp(z - m)`.
+- 2026-11-03 · must-have 5 · Wrote CE loss as Σ yᵢ log pᵢ → *dropped the minus.* It's −Σ yᵢ log pᵢ; without the minus the loss is negative and descent goes the wrong way.
+- 2026-11-03 · must-have 5 · Gave log p₄ = −log 4 for z = [0, 0, 0, 0, −2000] → *I used the zeros' value for the −2000 entry.* log p₄ = −2000 − log 4; −log 4 is log p₃ (the target, so loss = log 4).
+- 2026-11-03 · must-have 5 · Said log(a/b) = log a + log b → *flipped the log rule's sign.* Division becomes subtraction: log a − log b.
+- 2026-11-03 · must-have 2 recall · Off-diagonal Jᵢⱼ = pᵢpⱼ → *dropped the minus.* It's −pᵢpⱼ: raising zⱼ pushes every other pᵢ down, and the minus is what makes rows sum to 0.
+- 2026-11-03 · pattern · Three dropped/flipped minus signs in one session (also 10-31) → *sign slips are my most common error.* Before finalizing any derivation, re-check every sign.
+
 - 2026-11-02 · must-have 4 · Fixed a flaky rtol by changing N, d_k and rtol together (10×N with 10×d, then N = 1M with rtol 0.06) → *I stacked fixes without re-checking what the test still tests.* Scaling d moved the test points off my predictions, and N = 1M with rtol 0.06 is ~40σ, too loose to catch a 5% bug. Change one knob, then re-derive the tolerance.
 - 2026-11-02 · must-have 4 · `np.allclose(out2, 1)` on the scaled scores → *I compared the array to the predicted variance instead of computing the variance.* Every one of 10k N(0, 1) scores had to be within 4% of 1. The prediction was about `np.var(out2)`, a single number.
 - 2026-11-02 · must-have 4 · Wrote `np.isclose(var, d, rtol=...)` with no `assert` → *I treated computing the check as checking.* The bool was thrown away, so the test could never fail (same trap as printing). Make the test fail on purpose once to prove it can.
