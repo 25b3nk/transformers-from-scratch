@@ -4,6 +4,10 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## Math must-have 1: matmul shapes
 
+- 2026-11-07 · must-have 5 · Wrote `np.log(np.sum(np.exp(z)))` inside log_softmax again → *same slip as 11-03: shifted outside the log but not inside.* Passed only because m = 0 for the test input; a shift-invariance test (z vs z + 1000) caught it.
+- 2026-11-07 · must-have 5 · Converted ln → log₁₀ as `ln p * ln 10` → *inverted change of base.* log₁₀ x = ln x / ln 10; a bigger base gives a smaller log. The base-10 gradcheck caught it.
+- 2026-11-07 · must-have 5 · Said "log of 0 is NaN" → *mixed up −inf and NaN.* log 0 = −inf; the NaN comes from y₄ · log p₄ = 0 · (−inf).
+- 2026-11-07 · must-have 5 · Said CE for z_bad "should be 4", via y[4] → *dropped the log and slipped the index.* It's log 4, from the target term y[3].
 - 2026-11-03 · must-have 5 · Wrote logsumexp as `np.log(np.sum(np.exp(z)))` after already subtracting m outside → *I shifted outside the log but not inside it.* That brings back overflow and makes every log pᵢ off by m (it only looked right because m = 0). It must be `np.exp(z - m)`.
 - 2026-11-03 · must-have 5 · Wrote CE loss as Σ yᵢ log pᵢ → *dropped the minus.* It's −Σ yᵢ log pᵢ; without the minus the loss is negative and descent goes the wrong way.
 - 2026-11-03 · must-have 5 · Gave log p₄ = −log 4 for z = [0, 0, 0, 0, −2000] → *I used the zeros' value for the −2000 entry.* log p₄ = −2000 − log 4; −log 4 is log p₃ (the target, so loss = log 4).

@@ -31,7 +31,20 @@ def softmax(z):
     output = output / output.sum()
     return output
 
+
+def log_softmax(z, log_base_10=False):
+    out = z - z.max() - np.log(np.sum(np.exp(z - z.max())))
+    if log_base_10:
+        return out / np.log(10)
+    return out
+
+
 def ce_loss(z, y, log_base_10=False):
+    lp = log_softmax(z, log_base_10)
+    return -np.sum(y * lp)
+
+
+def ce_loss_old(z, y, log_base_10=False):
     p = softmax(z)
     if log_base_10:
         return -np.sum(y * np.log10(p))
@@ -64,8 +77,16 @@ assert np.isclose(np.sum(softmax(np.array([1000., 1001., 1002., 1003.]))), 1)
 
 assert np.isclose(np.sum(softmax(np.array([0, 0, 0, 0, -2000]))), 1)
 
+# Test log softmax
+z1 = np.array([1000., 1001., 1002., 1003., 1004.])
+z2 = np.array([0., 1., 2., 3., 4.])
+assert np.allclose(log_softmax(z1), log_softmax(z2))
+
 # Test ce_loss
 assert np.isclose(ce_loss(np.zeros(D), y), np.log(D))
+z_bad = np.array([0., 0., 0., 0., -2000])
+assert np.isfinite(ce_loss(z_bad, y))
+assert np.isclose(ce_loss(z_bad, y), np.log(4))
 
 # Test analytic gradient and numeric gradient
 # For natural log
