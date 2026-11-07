@@ -56,3 +56,9 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 
 ### Needed first
 - **Gradient vs Jacobian, and where the sum goes in backprop** (11-07). Gradient = scalar L vs a tensor; Jacobian = one layer's map; each row of J is a gradient. In ∂L/∂zⱼ = Σᵢ (∂L/∂pᵢ)(∂pᵢ/∂zⱼ), the sum runs over the middle variable. That's why `ce_grad_analytic` (∂L/∂z) and `softmax_jacobian` (∂p/∂z) are different things.
+
+## NumPy / PyTorch fluency: reshape vs transpose, strides (2026-11-07)
+
+### Clicks
+- **Strides = how many houses to walk per step** (11-07). Memory is one street. An array = shape + strides, and house = Σ indexₖ · strideₖ. Transpose swaps strides, nothing moves; reshape keeps the street order and regroups; `.contiguous()` copies into a new street in visiting order.
+- **Two ways to check strides** (11-07). (1) Contiguous strides decrease to a final 1, and each one = the product of the shape sizes to its right: (2, 3, 2) → (6, 2, 1). (2) Transpose never invents new stride values, only reorders the existing ones: (6, 3, 1) → (6, 1, 3).
