@@ -98,3 +98,37 @@ assert diff < 1e-8
 diff = np.max(np.abs(ce_grad_analytic(z,y, log_base_10=True) - numeric_grad(lambda z: ce_loss(z, y, log_base_10=True), z)))
 # print(diff)
 assert diff < 1e-8
+
+
+def softmax_jacobian(z):
+    p = softmax(z)
+    J = np.diag(p) - np.outer(p, p)
+    return J
+
+def numeric_jacobian(f, z, h = 1e-5):
+    check = f(z)
+    z = z.astype(float)
+    J = np.zeros((check.shape[0], z.shape[0]))  
+    for j in range(z.shape[0]):
+        z_plus = z.copy()
+        z_plus[j] += h
+        z_minus = z.copy()
+        z_minus[j] -= h
+        J[:, j] = (f(z_plus) - f(z_minus)) / (2. * h)
+    return J
+
+# Test numeric jacobian
+A = np.random.randn(3, 5)
+assert np.allclose(numeric_jacobian(lambda v: A @ v, z), A)
+
+# z = np.array([1,2,3,4,5])
+assert np.allclose(softmax_jacobian(z), numeric_jacobian(softmax, z))
+
+J = softmax_jacobian(z)
+ones = np.ones(J.shape[1])
+assert np.allclose( J @ ones, 0)
+assert np.allclose( ones @ J, 0)
+assert np.allclose(J, J.T)
+
+# Test chain rule
+assert np.allclose(J.T @ (-y / softmax(z)) , ce_grad_analytic(z, y))

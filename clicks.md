@@ -46,3 +46,13 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 ### Clicks
 - (11-02) In my words: the variance of the inner product q·k is d_k, the dimension of the vectors. Because of this the max score is high, and softmax pushes it close to 1. The softmax Jacobian goes to zero for the winner as well as the losers, so we get vanishing gradients. So we reduce the variance back to 1 by dividing by √d_k.
 - (11-02) N is the number of experiments, not part of the attention math. One (q, k) pair gives one score; you need many to measure a variance.
+
+## Jacobian revision (2026-11-07)
+
+### Clicks
+- **Column = wiggle one input, see all outputs respond** (11-07). J[:, j] = ∂p/∂zⱼ, and the numeric Jacobian fills it because (f(z + h eⱼ) − f(z − h eⱼ))/2h ≈ J eⱼ, which is column j. Row J[i, :] = ∇pᵢ (one output vs all inputs). Loop index = what I wiggle = the column.
+- **J @ 𝟙 = 0 via a walk** (11-07). g(t) = p(z + t𝟙) is flat (shift invariance), and by the chain rule g′ = J𝟙, so the row sums are 0. 𝟙ᵀJ = 0 is a separate fact: Σp = 1, probability only gets redistributed.
+- **Why the chain rule is a sum** (11-07). (x + dx)(y + dy) = xy + y dx + x dy + dx·dy: the two strips are first order, the corner is second order and vanishes. So small effects of each input just add.
+
+### Needed first
+- **Gradient vs Jacobian, and where the sum goes in backprop** (11-07). Gradient = scalar L vs a tensor; Jacobian = one layer's map; each row of J is a gradient. In ∂L/∂zⱼ = Σᵢ (∂L/∂pᵢ)(∂pᵢ/∂zⱼ), the sum runs over the middle variable. That's why `ce_grad_analytic` (∂L/∂z) and `softmax_jacobian` (∂p/∂z) are different things.

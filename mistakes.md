@@ -4,6 +4,10 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## Math must-have 1: matmul shapes
 
+- 2026-11-07 · Jacobian revision · Swapped the i = j and i ≠ j softmax cases (formulas right, labels wrong) → *didn't check by plugging δ = 1 / δ = 0 into pᵢ(δᵢⱼ − pⱼ).*
+- 2026-11-07 · Jacobian revision · Wrote the softmax J as `p*1 − diag(pᵢpⱼ)` → *made pᵢpⱼ a diagonal.* pᵢpⱼ is nonzero everywhere: it's the outer product ppᵀ, so J = diag(p) − ppᵀ.
+- 2026-11-07 · Jacobian revision · Said "dpᵢ/dz = Σⱼ ∂pᵢ/∂zⱼ" in the backprop chain → *summed over the wrong index (same as 10-24).* ∂pᵢ/∂z is a row of J, not a sum; the sum runs over the middle variable: ∂L/∂zⱼ = Σᵢ (∂L/∂pᵢ)(∂pᵢ/∂zⱼ).
+- 2026-11-07 · Jacobian revision · Said J's rows get "multiplied with the input values" → *J multiplies a nudge (dp = J dz) or an upstream gradient (Jᵀg), never z itself.* Jz only looks right for linear f.
 - 2026-11-07 · must-have 5 · Wrote `np.log(np.sum(np.exp(z)))` inside log_softmax again → *same slip as 11-03: shifted outside the log but not inside.* Passed only because m = 0 for the test input; a shift-invariance test (z vs z + 1000) caught it.
 - 2026-11-07 · must-have 5 · Converted ln → log₁₀ as `ln p * ln 10` → *inverted change of base.* log₁₀ x = ln x / ln 10; a bigger base gives a smaller log. The base-10 gradcheck caught it.
 - 2026-11-07 · must-have 5 · Said "log of 0 is NaN" → *mixed up −inf and NaN.* log 0 = −inf; the NaN comes from y₄ · log p₄ = 0 · (−inf).
