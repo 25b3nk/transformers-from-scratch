@@ -18,6 +18,7 @@ This repo is also the raw material for a future blog series or short course. It 
 | Math must-have 3 · LayerNorm gradient | — | Done 2026-11-01: derived + simplified on paper (`drills/03-layernorm-derivation.md`); ∂x̂/∂x gradchecked, symmetric; `layernorm_backward` matches Jᵀg and sums to 0 (`code/drills/03_layernorm.py`) |
 | Math must-have 4 · why scale by √d_k | — | Done 2026-11-02: Var(q·k) = d_k derived on paper; `code/drills/04_sqrt_dk.py` asserts Var = d_k unscaled and 1 scaled at d_k 16/64/256 (N = 100k, rtol 0.016 ≈ 3σ, 0/50 flaky, catches a 5% error); softmax saturation shown at d_k = 512 |
 | Math must-have 5 · softmax max-subtraction | — | Done 2026-11-07: `log_softmax` (shift by max inside and outside the log), `ce_loss` finite at z = [0,0,0,0,−2000]; `softmax_jacobian` = diag(p) − ppᵀ matches `numeric_jacobian` (column fill, guarded by a non-symmetric A @ z test), J symmetric, J𝟙 = 𝟙ᵀJ = 0, Jᵀ(−y/p) = p − y; broken-minus run predicted and confirmed (`code/drills/02_softmax.py`) |
+| NumPy / PyTorch fluency gate (4 items) | — | Item 1 done 2026-11-09: reshape vs transpose, strides, `.contiguous()`; `code/drills/fluency_01_strides.py` asserts split = view, merge after `att @ v` needs a copy. Items 2–4 open |
 | Step 0 · architecture sketch from memory | — | |
 | M1 · softmax + scaled dot-product attention (NumPy) | 1.5–3 | |
 | M2 · multi-head attention vs `nn.MultiheadAttention` | 2–4 | |

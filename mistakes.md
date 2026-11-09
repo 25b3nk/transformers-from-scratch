@@ -4,6 +4,9 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## Math must-have 1: matmul shapes
 
+- 2026-11-09 · fluency 1 · Called `np_array.view((2,3,2,4))` to reshape → *assumed NumPy `.view` works like torch's.* NumPy's `.view` reinterprets the dtype; reshaping is `.reshape` (torch `.view` takes a shape).
+- 2026-11-09 · fluency 1 · Checked only `.shape` after `reshape` / `contiguous().view`, then only `t8 == t9` → *two outputs agreeing (or the right shape) doesn't prove the values landed in the right place.* Check against the source with the index rule: `t8[b,t,h·d+j] == t7[b,t,h,j]`.
+- 2026-11-09 · fluency 1 · Caught the expected `.view` failure with `except Exception` → *a broad catch passes on any bug.* Catch the specific error (`RuntimeError`).
 - 2026-11-07 · Jacobian revision · Swapped the i = j and i ≠ j softmax cases (formulas right, labels wrong) → *didn't check by plugging δ = 1 / δ = 0 into pᵢ(δᵢⱼ − pⱼ).*
 - 2026-11-07 · Jacobian revision · Wrote the softmax J as `p*1 − diag(pᵢpⱼ)` → *made pᵢpⱼ a diagonal.* pᵢpⱼ is nonzero everywhere: it's the outer product ppᵀ, so J = diag(p) − ppᵀ.
 - 2026-11-07 · Jacobian revision · Said "dpᵢ/dz = Σⱼ ∂pᵢ/∂zⱼ" in the backprop chain → *summed over the wrong index (same as 10-24).* ∂pᵢ/∂z is a row of J, not a sum; the sum runs over the middle variable: ∂L/∂zⱼ = Σᵢ (∂L/∂pᵢ)(∂pᵢ/∂zⱼ).
