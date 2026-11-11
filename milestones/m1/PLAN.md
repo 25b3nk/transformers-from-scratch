@@ -27,12 +27,12 @@ With the causal mask, position i cannot attend to any position j > i.
 
 For `q, k, v` of shape `(B, H, T, d)`:
 
-- [ ] Write the shape at each step: scores → scaled → masked → softmax weights → output.
-- [ ] Which axis does the softmax run over, and why that one?
-- [ ] Masked positions get 0 or −inf? Explain why.
-- [ ] Does the mask go before or after the scaling? Before or after the softmax?
-- [ ] `softmax` in `code/drills/02_softmax.py` is 1-D and uses a loop. What changes so it works on a 4-D array along the last axis? (Hint: what does `z.max()` reduce over?)
-- [ ] Prediction: what does a row of the causal weight matrix look like for position 0? For position T−1?
+- [x] Write the shape at each step: scores → scaled → masked → softmax weights → output.
+- [x] Which axis does the softmax run over, and why that one?
+- [x] Masked positions get 0 or −inf? Explain why.
+- [x] Does the mask go before or after the scaling? Before or after the softmax?
+- [x] `softmax` in `code/drills/02_softmax.py` is 1-D and uses a loop. What changes so it works on a 4-D array along the last axis? (Hint: what does `z.max()` reduce over?)
+- [x] Prediction: what does a row of the causal weight matrix look like for position 0? For position T−1?
 
 Send the predictions for a check before running anything.
 

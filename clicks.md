@@ -64,3 +64,16 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 - **Two ways to check strides** (11-07). (1) Contiguous strides decrease to a final 1, and each one = the product of the shape sizes to its right: (2, 3, 2) → (6, 2, 1). (2) Transpose never invents new stride values, only reorders the existing ones: (6, 3, 1) → (6, 1, 3).
 - **Splitting the last dim is always a view** (11-09). Splitting C into (H, d) doesn't change the house order, so strides (…, d, 1) always exist and no copy is needed.
 - **Merging back needs H's stride == d** (11-09). After `att @ v` the output is a new contiguous (B, H, T, d) street, (24, 12, 4, 1). Transposing back gives (24, 4, 12, 1), and the stride skips houses, so `.view` fails → `.reshape` or `.contiguous().view`. If (B, H, T, d) is only a transposed view of contiguous BTHd, the transpose back is contiguous and `.view` works.
+
+## M1: softmax + SDPA (2026-11-11)
+
+### Clicks
+- **Softmax runs row-wise, over the last axis** (11-11). In my words: after Q·Kᵀ, entry [i, j] is query i against key j, asking how much token i depends on token j. Token i can't see the future, so the −inf mask is applied row-wise, and the softmax is applied row-wise to tell us how much token i queries token j. **Right reason:** each row is one query's distribution over the keys. Output i is a weighted sum of the V rows, so query i's weights must sum to 1 across j. That makes the softmax run over the key axis (the last one). The mask isn't the reason: the softmax is row-wise even without a mask.
+- **keepdims for the 4-D softmax** (11-11). Max and sum along `axis=-1, keepdims=True` give (B, H, T, 1), which broadcasts against (B, H, T, T) with no loop. A (B, H, T) max lines up from the right with the wrong axis (the columns, not the rows).
+- **exp is never exactly 0** (11-11). Only −inf gives an exact 0. A finite score gets a tiny weight. Floating point underflows to 0 only when the gap from the row max is over ~745 (float64) or ~104 (float32): `[0, 0, 0, 0, −2000]` → `[0.25, 0.25, 0.25, 0.25, 0.0]`.
+- **Causal rows** (11-11). Row 0 = `[1, 0, …, 0]` (it can only see itself). Row T−1 = all nonzero, summing to 1.
+
+### Needed first
+- **What "scores" means** (11-11). Scores = Q·Kᵀ, before scaling. I gave the wrong shape until I asked.
+- **What T is** (11-11). T = the sequence length in play. It grows by one per generated token and ends at the stop token or the max sequence length. I had to ask.
+- **What "causal weight matrix" means** (11-11). It's the softmax output with the causal mask on, T×T per batch and head. I had to ask.

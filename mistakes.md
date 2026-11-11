@@ -2,6 +2,18 @@
 
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
+## M1: softmax + SDPA
+
+- 2026-11-11 · M1 paper · Said the scores and scaled scores keep the q/k/v shape (B, H, T, d) → *I didn't know scores = Q·Kᵀ.* The matmul contracts d, so the scores are (B, H, T, T).
+- 2026-11-11 · M1 paper · Said the mask is applied by multiplying by the lower triangle → *a 0 score still gets weight after softmax (exp(0) = 1).* Masked positions must be set to −inf before the softmax.
+- 2026-11-11 · M1 paper · Said T = the tokens the model is trained on and would output → *T is the sequence length in play: the positions in this input.*
+- 2026-11-11 · M1 paper · Said d = the vector embedding dimension → *it's not the full embedding dimension.* Unresolved; revisit.
+- 2026-11-11 · M1 paper · Said the softmax outputs (B, H, T), with the columns merged into one number → *softmax normalizes; it doesn't reduce.* The shape stays (B, H, T, T) (summing a row would always give 1).
+- 2026-11-11 · M1 paper · Said the softmax runs row-wise because of the causal mask → *it's row-wise even with no mask.* Each row is one query's distribution over the keys, so the weights must sum to 1 across j.
+- 2026-11-11 · M1 paper · Said the 4-D softmax iterates over the rows → *no loop needed.* Max and sum use `axis=-1, keepdims=True` and broadcasting does every row.
+- 2026-11-11 · M1 paper · Gave the per-row max a (B, H, T) shape → *dims line up from the right, so T lands on the column axis.* It needs (B, H, T, 1).
+- 2026-11-11 · M1 paper · Said row T−1 has "mostly no zeros" → *exp of a finite number is > 0.* Every entry is nonzero; only −inf (or float underflow at a gap over ~745) gives 0.
+
 ## Math must-have 1: matmul shapes
 
 - 2026-11-09 · fluency 1 · Called `np_array.view((2,3,2,4))` to reshape → *assumed NumPy `.view` works like torch's.* NumPy's `.view` reinterprets the dtype; reshaping is `.reshape` (torch `.view` takes a shape).
