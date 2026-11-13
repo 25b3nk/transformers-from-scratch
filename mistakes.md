@@ -4,6 +4,10 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M1: softmax + SDPA
 
+- 2026-11-13 · M1 test design · Said d_k = d · H → *I attached √d_k to the full embedding instead of to the vectors that are actually dotted.* Each head dots two length-d rows, so d_k = d; d · H is d_model (2 hints, then told). Resolves the 11-11 "d" entry.
+- 2026-11-13 · M1 test design · Said one q·k sums T terms → *I mixed up the number of rows with the length of a row.* A row has d entries (the terms of the sum); T is how many rows, hence the T × T pairs.
+- 2026-11-13 · M1 test design · Said the torch reference gets its causal mask by `masked_fill` on the scores with an upper triangle of −inf → *I described my own implementation, not the reference: `F.scaled_dot_product_attention` never exposes the scores.* The mask goes in through its arguments: `attn_mask`, or `is_causal=True` (needed a hint).
+- 2026-11-13 · M1 test design · Said both sides of the 1e-6 comparison should end up in float32 → *I matched torch's default instead of asking which dtype keeps rounding error below the tolerance.* Downcasting float64 adds rounding error, so both sides are evaluated in float64.
 - 2026-11-11 · M1 paper · Said the scores and scaled scores keep the q/k/v shape (B, H, T, d) → *I didn't know scores = Q·Kᵀ.* The matmul contracts d, so the scores are (B, H, T, T).
 - 2026-11-11 · M1 paper · Said the mask is applied by multiplying by the lower triangle → *a 0 score still gets weight after softmax (exp(0) = 1).* Masked positions must be set to −inf before the softmax.
 - 2026-11-11 · M1 paper · Said T = the tokens the model is trained on and would output → *T is the sequence length in play: the positions in this input.*

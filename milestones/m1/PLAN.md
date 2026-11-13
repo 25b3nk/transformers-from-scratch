@@ -38,7 +38,7 @@ Send the predictions for a check before running anything.
 
 ## Step 2: setup
 
-- [ ] Create `tests/` and install `pytest` in the existing `.venv`
+- [x] Create `tests/` and install `pytest` in the existing `.venv`
 - [ ] Fix the seeds (NumPy and torch)
 
 ## Step 3: write the test
