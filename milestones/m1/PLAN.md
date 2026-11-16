@@ -39,16 +39,16 @@ Send the predictions for a check before running anything.
 ## Step 2: setup
 
 - [x] Create `tests/` and install `pytest` in the existing `.venv`
-- [ ] Fix the seeds (NumPy and torch)
+- [x] Fix the seeds (NumPy and torch)
 
 ## Step 3: write the test
 
-- [ ] Use random q/k/v, not all-ones (all-ones hides index bugs)
-- [ ] Use different values for T and d so that a swapped axis fails loudly
-- [ ] Case without the causal mask, and case with it, checked against the torch reference
+- [x] Use random q/k/v, not all-ones (all-ones hides index bugs)
+- [x] Use different values for T and d so that a swapped axis fails loudly
+- [ ] Case without the causal mask (done 11-16), and case with it, checked against the torch reference
 - [ ] The `[1000, 1001]` NaN check
-- [ ] Watch the dtype: torch defaults to float32, and 1e-6 is a tight tolerance
-- [ ] Run the test and watch it fail (there's no code yet) before writing any code
+- [x] Watch the dtype: torch defaults to float32, and 1e-6 is a tight tolerance
+- [x] Run the test and watch it fail (there's no code yet) before writing any code
 
 ## Step 4: write the code
 

@@ -4,6 +4,12 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M1: softmax + SDPA
 
+- 2026-11-16 · M1 test code · Built `root_dir` as `Path(__file__).resolve().parent` → *`__file__`'s parent is the folder the test sits in (`tests/`), not the repo root.* `.parent.parent` is the root; the expected first failure (ModuleNotFoundError) would have hidden this bug.
+- 2026-11-16 · M1 test code · Imported with `from ..milestones.m1.attention` → *relative imports only work inside a package, and `tests/` isn't one.* Put the repo root on `sys.path` and import absolutely.
+- 2026-11-16 · M1 test code · Passed the torch tensors to my NumPy `attention` → *I reused the reference's inputs for both sides.* My function gets the NumPy arrays; only `F.scaled_dot_product_attention` gets tensors.
+- 2026-11-16 · M1 test design · Set only `atol=1e-6` and called it absolute → *`allclose` checks |a − b| ≤ atol + rtol·|b|, and the default rtol = 1e-5 stays on.* A pure absolute check needs `rtol=0`.
+- 2026-11-16 · M1 test design · Said `np.isclose()`, tolerance "relative + absolute, so overall relative" → *`isclose` returns an array, not a check, and with no `assert` the test can never fail (same as 11-02).* Use `assert np.allclose(...)`; the tolerance is a sum of the two parts, not "relative".
+- 2026-11-16 · M1 test design · Said q, k, v are (B, T, H, d) → *I used the layout before the head split's transpose.* SDPA takes (B, H, T, d), as in my own 11-11 paper work.
 - 2026-11-13 · M1 test design · Said d_k = d · H → *I attached √d_k to the full embedding instead of to the vectors that are actually dotted.* Each head dots two length-d rows, so d_k = d; d · H is d_model (2 hints, then told). Resolves the 11-11 "d" entry.
 - 2026-11-13 · M1 test design · Said one q·k sums T terms → *I mixed up the number of rows with the length of a row.* A row has d entries (the terms of the sum); T is how many rows, hence the T × T pairs.
 - 2026-11-13 · M1 test design · Said the torch reference gets its causal mask by `masked_fill` on the scores with an upper triangle of −inf → *I described my own implementation, not the reference: `F.scaled_dot_product_attention` never exposes the scores.* The mask goes in through its arguments: `attn_mask`, or `is_causal=True` (needed a hint).
