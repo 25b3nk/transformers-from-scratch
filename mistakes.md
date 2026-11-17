@@ -4,6 +4,9 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M1: softmax + SDPA
 
+- 2026-11-17 · M1 softmax test · Checked `softmax([1000, 1001])` only against `softmax([0, 1])` → *two outputs of my own function agreeing proves shift invariance, not correctness (same as 11-09).* A constant `[0.5, 0.5]` would pass; added the independent `[1, e] / (1 + e)` reference.
+- 2026-11-17 · M1 softmax test · Wrote `assert np.isfinite(softmax(...))` → *an array of 2+ bools has no single truth value, so `assert` raises `ValueError`, not a pass or fail.* Wrap it in `np.all(...)`.
+- 2026-11-17 · M1 causal test · Called the torch kwarg `isCausal` → *I guessed the name from memory in camelCase; PyTorch kwargs are snake_case.* It's `is_causal=True`; a wrong kwarg raises `TypeError`, which would look like a test failure for the wrong reason.
 - 2026-11-16 · M1 test code · Built `root_dir` as `Path(__file__).resolve().parent` → *`__file__`'s parent is the folder the test sits in (`tests/`), not the repo root.* `.parent.parent` is the root; the expected first failure (ModuleNotFoundError) would have hidden this bug.
 - 2026-11-16 · M1 test code · Imported with `from ..milestones.m1.attention` → *relative imports only work inside a package, and `tests/` isn't one.* Put the repo root on `sys.path` and import absolutely.
 - 2026-11-16 · M1 test code · Passed the torch tensors to my NumPy `attention` → *I reused the reference's inputs for both sides.* My function gets the NumPy arrays; only `F.scaled_dot_product_attention` gets tensors.

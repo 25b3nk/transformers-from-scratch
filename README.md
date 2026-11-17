@@ -20,7 +20,7 @@ This repo is also the raw material for a future blog series or short course. It 
 | Math must-have 5 · softmax max-subtraction | — | Done 2026-11-07: `log_softmax` (shift by max inside and outside the log), `ce_loss` finite at z = [0,0,0,0,−2000]; `softmax_jacobian` = diag(p) − ppᵀ matches `numeric_jacobian` (column fill, guarded by a non-symmetric A @ z test), J symmetric, J𝟙 = 𝟙ᵀJ = 0, Jᵀ(−y/p) = p − y; broken-minus run predicted and confirmed (`code/drills/02_softmax.py`) |
 | NumPy / PyTorch fluency gate (4 items) | — | Item 1 done 2026-11-09: reshape vs transpose, strides, `.contiguous()`; `code/drills/fluency_01_strides.py` asserts split = view, merge after `att @ v` needs a copy. Items 2–4 open |
 | Step 0 · architecture sketch from memory | — | |
-| M1 · softmax + scaled dot-product attention (NumPy) | 1.5–3 | In progress: Step 1 (paper predictions) done 2026-11-11; Step 2 setup (`pytest`, `tests/`) and test-design predictions done 2026-11-13; no-mask test written and seen failing 2026-11-16; next causal + NaN tests, then softmax |
+| M1 · softmax + scaled dot-product attention (NumPy) | 1.5–3 | In progress: Step 1 (paper predictions) done 2026-11-11; Step 2 setup (`pytest`, `tests/`) and test-design predictions done 2026-11-13; no-mask test written and seen failing 2026-11-16; causal + `softmax([1000, 1001])` tests written and seen failing (3 failed, `NotImplementedError`) 2026-11-17; next: stand-in check of `test_softmax`, then implement softmax |
 | M2 · multi-head attention vs `nn.MultiheadAttention` | 2–4 | |
 | M3 · LayerNorm, MLP, pre-norm block | 1.5–3 | |
 | M4 · backward pass + gradcheck | 6–12 | |
