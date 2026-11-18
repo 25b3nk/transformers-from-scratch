@@ -72,6 +72,7 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 - **keepdims for the 4-D softmax** (11-11). Max and sum along `axis=-1, keepdims=True` give (B, H, T, 1), which broadcasts against (B, H, T, T) with no loop. A (B, H, T) max lines up from the right with the wrong axis (the columns, not the rows).
 - **exp is never exactly 0** (11-11). Only −inf gives an exact 0. A finite score gets a tiny weight. Floating point underflows to 0 only when the gap from the row max is over ~745 (float64) or ~104 (float32): `[0, 0, 0, 0, −2000]` → `[0.25, 0.25, 0.25, 0.25, 0.0]`.
 - **Causal rows** (11-11). Row 0 = `[1, 0, …, 0]` (it can only see itself). Row T−1 = all nonzero, summing to 1.
+- (11-18) **Keep the reduced axis so it broadcasts back.** `max`/`sum` over the last axis drop it, so `(…, T)` becomes `(…,)` and lines up with the wrong axis. Adding the last dim back (`(…, 1)`) lets it broadcast over the last dim, so each row gets its own max and sum.
 
 ### Needed first
 - **What "scores" means** (11-11). Scores = Q·Kᵀ, before scaling. I gave the wrong shape until I asked.
