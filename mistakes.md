@@ -4,6 +4,12 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M1: softmax + SDPA
 
+- 2026-11-20 · M1 attention · Causal mask built as `triu(full(-inf), k=1) + 1` and multiplied into the scores (same as the 11-11 multiply-mask prediction) → *a mask must replace values, not scale them.* score · −inf is −inf only for score > 0; a negative score gives +inf and 0 gives NaN. Fixed with `np.where(mask, -np.inf, scores)`.
+- 2026-11-20 · M1 attention test · Causal test passed with the multiply bug because q, k, v came from `rng.random` → *all-positive inputs make every score positive, so the sign bug can't show* (same pattern as the 10-22 all-ones test). Causal test now uses `-q`; stand-in with the multiply mask fails (softmax `inf - inf` → NaN). `-q` covers only one sign; mixed-sign inputs (`standard_normal`) are still open.
+- 2026-11-20 · M1 attention · First run of `attention` had no √d_k → *predicted the scaling on paper (#2) but didn't carry it into code.* No-mask test failed with `AssertionError`. Check code against each paper prediction before running.
+- 2026-11-20 · M1 attention prediction · Said `test_softmax` would fail because softmax isn't implemented → *softmax was done on 11-18.* Predicted run was 3 collected, 1 pass; actual 1 failed (no √d_k), then 2 passed / 1 failed.
+- 2026-11-20 · M1 attention prediction · Gave shapes for Q·Kᵀ (right) but not the transpose expression or the meaning of a softmax row until asked; causal test outcome given as "may fail" → *a prediction has to be committed and exact (expression, error type), or it can't be checked.*
+
 - 2026-11-18 · M1 softmax · `np.max(arr)` / `np.sum(...)` with no axis → *reduced over the whole array, so every row was normalized by the global max/sum.* `[[1000, 1001], [0, 1]]` gave row 2 = [0, 0] (underflow). Reduce over `axis=-1`.
 - 2026-11-18 · M1 softmax · `np.max(arr, axis=-1)` gave shape `(2,)`, subtracted directly → *broadcasting aligns from the right, so a `(2,)` max hit columns, not rows* (output `[[0, inf], [0, 1]]`). Keep the reduced axis as size 1 (`(B,H,T,1)`, as predicted 11-11).
 - 2026-11-18 · M1 softmax · Fixed the max with `[:, None]` → *only correct for 2-D;* a 3-D input still subtracted column-wise, and 4-D raised `ValueError`. `expand_dims(axis=-1)` / keepdims works for any ndim.

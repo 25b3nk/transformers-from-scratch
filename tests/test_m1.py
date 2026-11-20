@@ -29,10 +29,10 @@ def test_attention_no_mask():
 
 def test_attention_causal():
     from milestones.m1.attention import attention
-    query = torch.from_numpy(q)
+    query = torch.from_numpy(-q)
     key = torch.from_numpy(k)
     value = torch.from_numpy(v)
-    assert np.allclose(torch.from_numpy(attention(q, k, v, causal=True)), F.scaled_dot_product_attention(query, key, value, is_causal=True), atol=1e-6, rtol=0)
+    assert np.allclose(torch.from_numpy(attention(-q, k, v, causal=True)), F.scaled_dot_product_attention(query, key, value, is_causal=True), atol=1e-6, rtol=0)
 
 
 def _assert_softmax(input_arr):
