@@ -2,6 +2,12 @@
 
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
+## M2: multi-head attention
+
+- 2026-11-21 · M2 Step 1 #1 · Split `x` into heads directly, no Q/K/V projection, and described `x`'s C as "the vector from multiple heads" → *I treated the input as already per-head.* `x` is token embeddings; heads exist only after `q = x @ W_q + b_q` (and k, v), each W (C, C).
+- 2026-11-21 · M2 Step 1 #1 · Left out the output projection and wasn't sure it existed → *I thought MHA ended at the merge.* After merge (B,T,C) comes `@ W_o + b_o`, W_o (C, C), output still (B,T,C).
+- 2026-11-21 · M2 Step 1 #1 · First merge said "merge it to B T H d" without naming the op → *(B,H,T,d) → (B,T,H,d) is a transpose, not a reshape; the reshape only comes after it.*
+
 ## M1: softmax + SDPA
 
 - 2026-11-20 · M1 attention · Causal mask built as `triu(full(-inf), k=1) + 1` and multiplied into the scores (same as the 11-11 multiply-mask prediction) → *a mask must replace values, not scale them.* score · −inf is −inf only for score > 0; a negative score gives +inf and 0 gives NaN. Fixed with `np.where(mask, -np.inf, scores)`.
