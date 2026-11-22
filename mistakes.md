@@ -4,6 +4,10 @@ Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M2: multi-head attention
 
+- 2026-11-22 · M2 Step 1 #3 · Said torch `.view` works on the merge right after `transpose(0,2,1,3)` "since the data is contiguous" (needed a hint) → *a transpose moves no data, only strides, so the (B,T,H,d) result is non-contiguous and `.view` raises.* Use `.contiguous().view` or `.reshape`; NumPy `reshape` copies silently. Same point as fluency item 1 (11-09), forgotten.
+- 2026-11-22 · M2 Step 1 #4 · Packed `in_proj_weight` predicted as (3, C, C), then (C, 3C) (2 hints) → *I stacked on a new axis, then used the `x @ W` layout.* It is one `nn.Linear` weight, (out, in) = (3C, C); rows 0..C−1 Q, C..2C−1 K, 2C..3C−1 V.
+- 2026-11-22 · M2 Step 1 #4 · Said the projection "applies on the last two indices of x" → *`x @ W` sums over the last axis only;* B and T are both carried through.
+- 2026-11-22 · M2 Step 1 #4 · Gave `out_proj.weight` as (B, T, 3C) (needed a hint) → *I gave an activation shape for a weight.* Weights have no B/T; out_proj is (out, in) = (C, C).
 - 2026-11-21 · M2 Step 1 #1 · Split `x` into heads directly, no Q/K/V projection, and described `x`'s C as "the vector from multiple heads" → *I treated the input as already per-head.* `x` is token embeddings; heads exist only after `q = x @ W_q + b_q` (and k, v), each W (C, C).
 - 2026-11-21 · M2 Step 1 #1 · Left out the output projection and wasn't sure it existed → *I thought MHA ended at the merge.* After merge (B,T,C) comes `@ W_o + b_o`, W_o (C, C), output still (B,T,C).
 - 2026-11-21 · M2 Step 1 #1 · First merge said "merge it to B T H d" without naming the op → *(B,H,T,d) → (B,T,H,d) is a transpose, not a reshape; the reshape only comes after it.*
