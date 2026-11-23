@@ -27,6 +27,8 @@ Input `x` of shape `(B, T, C)`, `C = d_model`, `H` heads, `d = C / H`. Use B=2, 
 
 Send the predictions for a check before running anything.
 
+**Done 2026-11-23** (Q1 11-21, Q2–Q4 11-22, Q5–Q9 11-23). Mistakes in `mistakes.md`.
+
 ## Step 2: write the test (`tests/test_m2.py`)
 
 - [ ] Random weights in NumPy, copied into `nn.MultiheadAttention` (float64), `torch.no_grad()`

@@ -21,7 +21,7 @@ This repo is also the raw material for a future blog series or short course. It 
 | NumPy / PyTorch fluency gate (4 items) | — | Item 1 done 2026-11-09: reshape vs transpose, strides, `.contiguous()`; `code/drills/fluency_01_strides.py` asserts split = view, merge after `att @ v` needs a copy. Items 2–4 open |
 | Step 0 · architecture sketch from memory | — | |
 | M1 · softmax + scaled dot-product attention (NumPy) | 1.5–3 | Done 2026-11-20 (~4.0 h): `softmax` over `axis=-1` for any ndim (11-18); `attention` (SDPA, √d_k scaling, causal mask via `np.where(triu(…, k=1), -inf, scores)`) matches `F.scaled_dot_product_attention` at atol 1e-6, no-mask + causal; multiply-mask stand-in seen failing on negative scores |
-| M2 · multi-head attention vs `nn.MultiheadAttention` | 2–4 | |
+| M2 · multi-head attention vs `nn.MultiheadAttention` | 2–4 | In progress (~1.3 h): Step 1 paper predictions (9 Qs) done 2026-11-23; next `tests/test_m2.py` |
 | M3 · LayerNorm, MLP, pre-norm block | 1.5–3 | |
 | M4 · backward pass + gradcheck | 6–12 | |
 | M5 · port to PyTorch + embeddings, LM head | 2–4 | |
