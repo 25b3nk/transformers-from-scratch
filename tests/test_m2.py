@@ -24,15 +24,28 @@ n_heads = H
 
 
 def test_mha():
+    _test_mha()
+
+
+def _test_mha(causal=False):
     from milestones.m2.mha import mha
-    out = mha(x, W_in, b_in, W_out, b_out, n_heads)
+    out = mha(x, W_in, b_in, W_out, b_out, n_heads, causal)
     m = MultiheadAttention(C, H, batch_first=True, dtype=torch.float64)
+    torch_out = None
     with torch.no_grad():
         m.in_proj_weight.copy_(torch.from_numpy(W_in))
         m.in_proj_bias.copy_(torch.from_numpy(b_in))
         m.out_proj.weight.copy_(torch.from_numpy(W_out))
         m.out_proj.bias.copy_(torch.from_numpy(b_out))
         x_torch = torch.from_numpy(x)
-        torch_out, _ = m.forward(x_torch, x_torch, x_torch, need_weights=False)
+        if causal:
+            mask = torch.from_numpy(np.triu(np.ones((T, T), dtype=bool), k=1))
+            torch_out, _ = m(x_torch, x_torch, x_torch, need_weights=False, attn_mask=mask, is_causal=True)
+        else:
+            torch_out, _ = m(x_torch, x_torch, x_torch, need_weights=False)
     assert np.allclose(out, torch_out, atol=1e-6, rtol=0)
+
+
+def test_mha_causal():
+    _test_mha(causal=True)
 

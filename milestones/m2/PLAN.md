@@ -31,10 +31,12 @@ Send the predictions for a check before running anything.
 
 ## Step 2: write the test (`tests/test_m2.py`)
 
-- [ ] Random weights in NumPy, copied into `nn.MultiheadAttention` (float64), `torch.no_grad()`
-- [ ] No-mask and causal cases, `np.allclose(atol=1e-6, rtol=0)` with `assert`
-- [ ] Distinct sizes (B, T, C, H all different, d ≠ T)
-- [ ] Watch it fail before writing code
+**Done 2026-11-29.** Signature locked: `mha(x, W_in, b_in, W_out, b_out, n_heads, causal=False)`. First run: both tests `ModuleNotFoundError` as predicted. Stand-in run still to do.
+
+- [x] Random weights in NumPy, copied into `nn.MultiheadAttention` (float64), `torch.no_grad()`
+- [x] No-mask and causal cases, `np.allclose(atol=1e-6, rtol=0)` with `assert`
+- [x] Distinct sizes (B, T, C, H all different, d ≠ T)
+- [x] Watch it fail before writing code
 
 ## Step 3: write the code (`milestones/m2/mha.py`)
 
