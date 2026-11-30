@@ -3,6 +3,7 @@
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M2: multi-head attention
+- 2026-11-30 · M2 Step 3 · First `mha.py` reshaped q/k/v to `(B, T, H, d)` and merged with a direct reshape, with no head transpose either way → *the paper (Q1/Q3) had both transposes, but the code went from memory and dropped them.* `attention` treats the last two axes as (tokens, d), so with (B, T, H, d) heads attended to each other within one token and the causal mask became (H, H). No shapes broke, so it failed only on `allclose`. Before writing code, copy the shape chain from the paper answer, line by line.
 
 - 2026-11-29 · M2 Step 2 test code · Passed the causal mask to torch as a NumPy array, then wrapped it as `torch.from_numpy(np.triu(np.ones(...)), k=1)` → *I fixed the type but nested the call wrong, so `k=1` went to `from_numpy` (TypeError), and `triu` would fall back to k=0 and mask the diagonal.* Build the mask on its own line, then pass it.
 - 2026-11-29 · M2 Step 2 test code · Switched only the new causal test to `m(...)`, left `m.forward` in `test_mha` → *I applied a review fix to the code I was writing, not to every place it applied.* Grep for the old pattern after a fix.
