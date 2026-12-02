@@ -3,6 +3,10 @@
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M2: multi-head attention
+- 2026-12-02 · M2 two-sentence explanation · Said the reason for softmax is that raw causal scores contain −inf → *I took a side effect of softmax for its purpose.* Raw scores can be any sign and any size even with no mask. Softmax makes the weights non-negative and makes them add up to 1, so `weights @ V` is a weighted average of the value vectors.
+- 2026-12-02 · M2 two-sentence explanation · Said √d stops "exploding or vanishing values" → *I named neither what explodes nor what vanishes.* Var(q·k) = d, so scores are about √d in size, softmax goes nearly one-hot, its Jacobian diag(p) − ppᵀ ≈ 0, and the **gradients** vanish. Dividing by √d brings the variance back to 1. I had derived this chain on 11-02 but couldn't recall it without hints.
+- 2026-12-02 · M2 two-sentence explanation · Couldn't say why the weights multiply V, or why they must be non-negative (I asked for the second) → *I knew the mechanics of attention but not its meaning.* Non-negative weights that add up to 1 give a weighted average: the output stays a blend of the values. A negative weight would subtract a token's value, and the output would have no fixed scale.
+
 - 2026-11-30 · M2 Step 3 · First `mha.py` reshaped q/k/v to `(B, T, H, d)` and merged with a direct reshape, with no head transpose either way → *the paper (Q1/Q3) had both transposes, but the code went from memory and dropped them.* `attention` treats the last two axes as (tokens, d), so with (B, T, H, d) heads attended to each other within one token and the causal mask became (H, H). No shapes broke, so it failed only on `allclose`. Before writing code, copy the shape chain from the paper answer, line by line.
 
 - 2026-11-29 · M2 Step 2 test code · Passed the causal mask to torch as a NumPy array, then wrapped it as `torch.from_numpy(np.triu(np.ones(...)), k=1)` → *I fixed the type but nested the call wrong, so `k=1` went to `from_numpy` (TypeError), and `triu` would fall back to k=0 and mask the diagonal.* Build the mask on its own line, then pass it.

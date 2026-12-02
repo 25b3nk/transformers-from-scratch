@@ -78,3 +78,9 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 - **What "scores" means** (11-11). Scores = Q·Kᵀ, before scaling. I gave the wrong shape until I asked.
 - **What T is** (11-11). T = the sequence length in play. It grows by one per generated token and ends at the stop token or the max sequence length. I had to ask.
 - **What "causal weight matrix" means** (11-11). It's the softmax output with the causal mask on, T×T per batch and head. I had to ask.
+
+## M2: multi-head attention (2026-12-02)
+
+### Clicks
+- (12-02) My two sentences (M2 pass bar): "Scale to variance 1 to avoid vanishing gradients, softmax weights average V." "Q queries how much this token depends on the other tokens that K represent, and V is the final value that is passed."
+- (12-02) Softmax is needed even with no mask: raw scores can be any sign and any size, and softmax turns them into non-negative weights that add up to 1, so multiplying by V gives a weighted average.
