@@ -84,3 +84,8 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 ### Clicks
 - (12-02) My two sentences (M2 pass bar): "Scale to variance 1 to avoid vanishing gradients, softmax weights average V." "Q queries how much this token depends on the other tokens that K represent, and V is the final value that is passed."
 - (12-02) Softmax is needed even with no mask: raw scores can be any sign and any size, and softmax turns them into non-negative weights that add up to 1, so multiplying by V gives a weighted average.
+
+## M3: LayerNorm, MLP, pre-norm block (2026-12-04)
+
+### Clicks
+- (12-04) Biased vs unbiased variance: "we are just finding the variance to make the mean = 0 and var = 1." LayerNorm isn't estimating a population, so it divides by N, not N−1.

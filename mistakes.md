@@ -2,6 +2,12 @@
 
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
+## M3: LayerNorm, MLP, pre-norm block
+- 2026-12-04 · M3 Q3 · Said `nn.LayerNorm` default eps = 1e-10, then 1e-7, then 1e-6 → *I guessed "tiny" without checking it against float32 (2 hints).* float32 machine eps ≈ 1.2e-7, so 1e-10 (and 1e-7) round away next to var ≈ 1; default is 1e-5, ~2 orders of margin. My NumPy eps must match it for the 1e-6 test.
+- 2026-12-04 · M3 Q3 · Said `nn.LayerNorm` weight (γ) starts random, bias zero → *I treated γ like a projection weight (1 hint).* γ = 1, β = 0, so a fresh LayerNorm is pure normalisation (identity affine).
+- 2026-12-04 · M3 Q1 · Said γ and β have the shape of x, (2, 5, 12) → *I sized a learned parameter like an activation (1 hint).* Parameters can't depend on B or T (batch and context change between calls), so γ, β are (C,): one scale and shift per feature, broadcast over (B, T).
+- 2026-12-04 · M3 Q1 · Said LayerNorm's mean and variance are taken over d (the per-head dim), since C = H·d → *I carried M2's head split into LayerNorm.* It normalises all C features of each token (all heads together); one μ, σ² per (b, t).
+
 ## M2: multi-head attention
 - 2026-12-02 · M2 two-sentence explanation · Said the reason for softmax is that raw causal scores contain −inf → *I took a side effect of softmax for its purpose.* Raw scores can be any sign and any size even with no mask. Softmax makes the weights non-negative and makes them add up to 1, so `weights @ V` is a weighted average of the value vectors.
 - 2026-12-02 · M2 two-sentence explanation · Said √d stops "exploding or vanishing values" → *I named neither what explodes nor what vanishes.* Var(q·k) = d, so scores are about √d in size, softmax goes nearly one-hot, its Jacobian diag(p) − ppᵀ ≈ 0, and the **gradients** vanish. Dividing by √d brings the variance back to 1. I had derived this chain on 11-02 but couldn't recall it without hints.
