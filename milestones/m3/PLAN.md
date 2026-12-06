@@ -28,7 +28,7 @@ Input `x` of shape `(B, T, C)`. Use B=2, T=5, C=12, H=3 for concrete numbers (sa
 
 Send the predictions for a check before running anything.
 
-**Progress:** Q1–Q4 done 2026-12-04 (Q5 started: MLP structure explained, shapes not answered). Next: Q5–Q10. Mistakes in `mistakes.md`.
+**Progress:** Q1–Q4 done 2026-12-04. Q5–Q10 done 2026-12-06, so **Step 1 DONE**. Locked for Step 2: hidden width 4C, GELU `approximate='tanh'` on both sides (the two versions differ by more than 1e-6), block = 12C² + 13C params, block test = `allclose` vs a composed torch reference (2× `nn.LayerNorm`, `nn.MultiheadAttention`, 2× `nn.Linear`, `nn.GELU(approximate='tanh')`), not shape only. Next: Step 2, `tests/test_m3.py`.
 
 ## Step 2: write the test (`tests/test_m3.py`)
 

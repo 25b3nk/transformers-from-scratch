@@ -3,6 +3,9 @@
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M3: LayerNorm, MLP, pre-norm block
+- 2026-12-06 · M3 Q9 · Per-block count first had `out_proj` as (C, 3C), then 12C² + 11C → *I mirrored `in_proj`'s shape instead of tracing what out_proj maps (merged heads C → C), and counted only one LayerNorm.* MHA = 4C² + 4C (as in M2 Q8), 2 LNs = 4C, total 12C² + 13C. Count each module from the equations, not from memory.
+- 2026-12-06 · M3 Q7 · First pre-norm draft: x → ln1 → mha → ln2 → mlp → +x, a single residual at the end → *I chained the sublayers instead of giving each its own skip.* Two residuals: x₁ = x + mha(ln1(x)), out = x₁ + mlp(ln2(x₁)). The attention skip ends before ln2.
+- 2026-12-06 · M3 Q5 · Asked for the MLP shapes, answered with `in_proj` (3C, C), then suggested `out_proj` → *I filed the MLP under attention.* The MLP is a separate per-token sublayer: W₁ (4C, C) → GELU → W₂ (C, 4C), no Q/K/V. Hidden width 4C is a convention (told).
 - 2026-12-04 · M3 Q3 · Said `nn.LayerNorm` default eps = 1e-10, then 1e-7, then 1e-6 → *I guessed "tiny" without checking it against float32 (2 hints).* float32 machine eps ≈ 1.2e-7, so 1e-10 (and 1e-7) round away next to var ≈ 1; default is 1e-5, ~2 orders of margin. My NumPy eps must match it for the 1e-6 test.
 - 2026-12-04 · M3 Q3 · Said `nn.LayerNorm` weight (γ) starts random, bias zero → *I treated γ like a projection weight (1 hint).* γ = 1, β = 0, so a fresh LayerNorm is pure normalisation (identity affine).
 - 2026-12-04 · M3 Q1 · Said γ and β have the shape of x, (2, 5, 12) → *I sized a learned parameter like an activation (1 hint).* Parameters can't depend on B or T (batch and context change between calls), so γ, β are (C,): one scale and shift per feature, broadcast over (B, T).
