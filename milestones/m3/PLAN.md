@@ -32,10 +32,10 @@ Send the predictions for a check before running anything.
 
 ## Step 2: write the test (`tests/test_m3.py`)
 
-- [ ] LayerNorm vs `nn.LayerNorm` (float64, random γ/β copied in, `no_grad`), `assert np.allclose(atol=1e-6, rtol=0)`
+- [x] LayerNorm vs `nn.LayerNorm` (float64, random γ/β copied in, `no_grad`), `assert np.allclose(atol=1e-6, rtol=0)`
 - [ ] MLP and block checks as decided in Q10; block shape test
 - [ ] Distinct sizes (B, T, C, H all different)
-- [ ] Predict the first run, watch it fail before writing code
+- [ ] Predict the first run, watch it fail before writing code (LayerNorm: predicted ModuleNotFoundError, seen 2026-12-08)
 
 ## Step 3: write the code (`milestones/m3/`)
 

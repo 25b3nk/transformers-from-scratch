@@ -3,6 +3,7 @@
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M3: LayerNorm, MLP, pre-norm block
+- 2026-12-08 · M3 Step 2 · First LayerNorm test: torch module left at default γ=1/β=0 and float32, NumPy arrays passed straight to the module and `copy_`, forward outside `no_grad`, no `rtol=0` → *I wrote the test as if torch took NumPy and the defaults matched the plan.* Torch needs tensors (`torch.from_numpy`), `dtype=torch.float64`, random γ/β copied in under `no_grad`, `rtol=0`. The import error hides all of these, so check the test against the plan before the first run.
 - 2026-12-06 · M3 Q9 · Per-block count first had `out_proj` as (C, 3C), then 12C² + 11C → *I mirrored `in_proj`'s shape instead of tracing what out_proj maps (merged heads C → C), and counted only one LayerNorm.* MHA = 4C² + 4C (as in M2 Q8), 2 LNs = 4C, total 12C² + 13C. Count each module from the equations, not from memory.
 - 2026-12-06 · M3 Q7 · First pre-norm draft: x → ln1 → mha → ln2 → mlp → +x, a single residual at the end → *I chained the sublayers instead of giving each its own skip.* Two residuals: x₁ = x + mha(ln1(x)), out = x₁ + mlp(ln2(x₁)). The attention skip ends before ln2.
 - 2026-12-06 · M3 Q5 · Asked for the MLP shapes, answered with `in_proj` (3C, C), then suggested `out_proj` → *I filed the MLP under attention.* The MLP is a separate per-token sublayer: W₁ (4C, C) → GELU → W₂ (C, 4C), no Q/K/V. Hidden width 4C is a convention (told).
