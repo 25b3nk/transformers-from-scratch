@@ -33,9 +33,10 @@ Send the predictions for a check before running anything.
 ## Step 2: write the test (`tests/test_m3.py`)
 
 - [x] LayerNorm vs `nn.LayerNorm` (float64, random γ/β copied in, `no_grad`), `assert np.allclose(atol=1e-6, rtol=0)`
-- [ ] MLP and block checks as decided in Q10; block shape test
-- [ ] Distinct sizes (B, T, C, H all different)
-- [ ] Predict the first run, watch it fail before writing code (LayerNorm: predicted ModuleNotFoundError, seen 2026-12-08)
+- [x] MLP vs composed `nn.Linear` → `nn.GELU(approximate='tanh')` → `nn.Linear` (float64, `W.T` copied into `.weight`), `allclose(atol=1e-6, rtol=0)`. Test bugs fixed on the way: `torch.numpy`, missing transpose, float32 `Linear`, `dtype` on GELU, missing `x` arg
+- [ ] Block check vs composed torch reference (as decided in Q10); block shape test
+- [x] Distinct sizes (B, T, C, H all different): B=2, T=7, C=12, H=4
+- [ ] Predict the first run, watch it fail before writing code (LayerNorm: predicted ModuleNotFoundError, seen 2026-12-08; MLP: predicted ModuleNotFoundError, seen 2026-12-09; block: still to do)
 
 ## Step 3: write the code (`milestones/m3/`)
 
