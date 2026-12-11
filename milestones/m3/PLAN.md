@@ -34,7 +34,7 @@ Send the predictions for a check before running anything.
 
 - [x] LayerNorm vs `nn.LayerNorm` (float64, random γ/β copied in, `no_grad`), `assert np.allclose(atol=1e-6, rtol=0)`
 - [x] MLP vs composed `nn.Linear` → `nn.GELU(approximate='tanh')` → `nn.Linear` (float64; `W.T` copied into `.weight` until 2026-12-11, direct copy since `mlp` moved to torch layout), `allclose(atol=1e-6, rtol=0)`. Test bugs fixed on the way: `torch.numpy`, missing transpose, float32 `Linear`, `dtype` on GELU, missing `x` arg
-- [x] Block check vs composed torch reference (as decided in Q10); block shape test (done 2026-12-11: `_test_block(causal)` asserts value + shape, called by `test_block_causal` / `test_block_no_mask`; shape assert to move before `allclose`)
+- [x] Block check vs composed torch reference (as decided in Q10); block shape test (done 2026-12-11: `_test_block(causal)` asserts value + shape, called by `test_block_causal` / `test_block_no_mask`, shape assert first)
   - Decided 2026-12-11: `block(x, W_in, b_in, W_out, b_out, W1, b1, W2, b2, g1, be1, g2, be2, n_heads, causal=False)`, flat. 3 tests: no-mask, causal (bool `triu(ones(T,T), k=1)`, True = masked, as `attn_mask`), shape (`np.allclose` broadcasts, so a separate shape assert is needed). Reference: `x1 = x + attn(ln1(x), ln1(x), ln1(x))[0]`, `out = x1 + l2(gelu(l1(ln2(x1))))`, `batch_first=True`.
   - Layout switch 2026-12-11: `mlp` moves to torch layout (`x @ W.T`), so W1 (4C, C), W2 (C, 4C), copied into `nn.Linear.weight` directly, same as `mha`. `test_mlp` updated to match.
 - [x] Distinct sizes (B, T, C, H all different): B=2, T=7, C=12, H=4
