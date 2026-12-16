@@ -3,6 +3,8 @@
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M3: LayerNorm, MLP, pre-norm block
+- 2026-12-16 · M3 Step 3 · `layernorm.py` first draft: shape comments only, no asserts, `s` uncommented; then `mlp.py` with no shape comments or asserts at all → *I treated the tests passing as the bar, but Step 3's bar is shape asserts + comments on every tensor line.* Write the assert with each line, not after review.
+- 2026-12-13 · M3 Step 3 (paper) · Said LayerNorm mean shape is (B, T) → *I forgot `keepdims`.* `axis=-1, keepdims=True` gives (B, T, 1), which broadcasts against (B, T, C).
 - 2026-12-11 · M3 Step 2 · Block test: `np.allclose(out, torch_out, …)` with no `assert` (4th time, after 11-16/11-17) → *I wrote the comparison and took it for a check.* A bare `allclose` returns a bool nobody reads, so the test can never fail on values.
 - 2026-12-11 · M3 Step 2 · `_torch_block` still copied `W1.T`/`W2.T` after `mlp` moved to torch layout → *I updated `test_mlp` but not the second place that copies the same weights.* After a layout switch, grep every `copy_` of that weight.
 - 2026-12-11 · M3 Step 2 · Passed `attn_mask=mask` and `is_causal=True` together → *I treated `is_causal` as a second switch, but it's a hint that the mask is causal.* If torch takes the hint, the mask I built isn't what gets tested; pass `attn_mask` only.
