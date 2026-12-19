@@ -3,6 +3,7 @@
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M3: LayerNorm, MLP, pre-norm block
+- 2026-12-19 · M3 Step 3 · `block.py` passed `x` instead of `x1` to the second `layernorm` (the paper version had `x1`), and predicted "all tests pass" → *I transcribed from memory instead of from the paper lines.* The bug keeps the shape, so only `allclose` vs torch caught it. Copy the checked paper lines into the code, then diff them.
 - 2026-12-16 · M3 Step 3 · `layernorm.py` first draft: shape comments only, no asserts, `s` uncommented; then `mlp.py` with no shape comments or asserts at all → *I treated the tests passing as the bar, but Step 3's bar is shape asserts + comments on every tensor line.* Write the assert with each line, not after review.
 - 2026-12-13 · M3 Step 3 (paper) · Said LayerNorm mean shape is (B, T) → *I forgot `keepdims`.* `axis=-1, keepdims=True` gives (B, T, 1), which broadcasts against (B, T, C).
 - 2026-12-11 · M3 Step 2 · Block test: `np.allclose(out, torch_out, …)` with no `assert` (4th time, after 11-16/11-17) → *I wrote the comparison and took it for a check.* A bare `allclose` returns a bool nobody reads, so the test can never fail on values.

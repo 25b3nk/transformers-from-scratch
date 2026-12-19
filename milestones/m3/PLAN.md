@@ -42,12 +42,12 @@ Send the predictions for a check before running anything.
 
 ## Step 3: write the code (`milestones/m3/`)
 
-- [ ] Shape asserts + shape comments on every tensor line
-- [ ] Pass, then break one thing on purpose (wrong LN axis, residual dropped, post-norm) and predict the failure
+- [x] Shape asserts + shape comments on every tensor line (done 2026-12-19)
+- [x] Pass, then break one thing on purpose (wrong LN axis, residual dropped, post-norm) and predict the failure (done 2026-12-19: `ddof=1`, predicted layernorm + both block tests fail, seen)
 
 ## Step 4: close the session
 
-- [ ] Actual hours + session-log line in `_tracking`, README row, spec doc tick + Progress-log row, `mistakes.md` / `clicks.md`, commit
+- [x] Actual hours + session-log line in `_tracking`, README row, spec doc tick + Progress-log row, `mistakes.md` / `clicks.md`, commit
 
 ## Rules
 
