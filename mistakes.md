@@ -2,6 +2,13 @@
 
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
+## M5: block in PyTorch, embeddings, positions, LM head
+- 2026-12-21 · M5 Q5 · Said the LM head outputs (V,) → *I dropped the leading dims again (same as (T,) in Q4).* `nn.Linear` changes only the last dim, so (B, T, C) → (B, T, V): every position predicts its own next token.
+- 2026-12-21 · M5 Q5 · Said LayerNorm keeps the shape "since it is elementwise" → *right shape, wrong reason.* LN mixes all C features of a token (mean, var); γ, β are elementwise only after that.
+- 2026-12-21 · M5 Q4 (positions) · Said the position table is (T,) → *I gave one number per position, but each position adds a whole vector to a C-long embedding.* It is (T, C) and broadcasts over B.
+- 2026-12-21 · M5 Q2 · Copy list for the torch block missed the attention weights and the tolerance → *I listed only the parts the M3 test added (LN, MLP) and forgot the M2 part inside the block.* Walk the block line by line when listing weights.
+- 2026-12-21 · M5 Q1 · Chose `nn.MultiheadAttention` for the model → *I picked the module the M2 test compared against without checking later milestones.* It hides q, k, v, so no RoPE (M8) and no KV cache (M9): write own attention.
+
 ## M3: LayerNorm, MLP, pre-norm block
 - 2026-12-19 · M3 Step 3 · `block.py` passed `x` instead of `x1` to the second `layernorm` (the paper version had `x1`), and predicted "all tests pass" → *I transcribed from memory instead of from the paper lines.* The bug keeps the shape, so only `allclose` vs torch caught it. Copy the checked paper lines into the code, then diff them.
 - 2026-12-16 · M3 Step 3 · `layernorm.py` first draft: shape comments only, no asserts, `s` uncommented; then `mlp.py` with no shape comments or asserts at all → *I treated the tests passing as the bar, but Step 3's bar is shape asserts + comments on every tensor line.* Write the assert with each line, not after review.

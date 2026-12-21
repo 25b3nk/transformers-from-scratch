@@ -91,3 +91,8 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 - (12-04) Biased vs unbiased variance: "we are just finding the variance to make the mean = 0 and var = 1." LayerNorm isn't estimating a population, so it divides by N, not N−1.
 - (12-06) Pre-norm vs post-norm: in pre-norm a bare I survives from the output back to the input through all L blocks, so the gradient always has a direct path. Post-norm puts a LayerNorm on the residual stream in every block, so the gradient is a product of L Jacobians and can vanish or explode.
 - (12-06) Shape in = shape out is forced by the residual add. Stacking alone doesn't force it (ResNet changes width), but a width change would need a projection on the skip path, which breaks the clean I.
+
+## M5: block in PyTorch, embeddings, sinusoidal positions, LM head (2026-12-21)
+
+### Needed first
+- **Sinusoidal positions** (12-21). Didn't know what they are at M5 Q4. Needed: why attention alone is order-blind, then the sin/cos table.
