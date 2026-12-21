@@ -23,7 +23,7 @@ This repo is also the raw material for a future blog series or short course. It 
 | M1 · softmax + scaled dot-product attention (NumPy) | 1.5–3 | Done 2026-11-20 (~4.0 h): `softmax` over `axis=-1` for any ndim (11-18); `attention` (SDPA, √d_k scaling, causal mask via `np.where(triu(…, k=1), -inf, scores)`) matches `F.scaled_dot_product_attention` at atol 1e-6, no-mask + causal; multiply-mask stand-in seen failing on negative scores |
 | M2 · multi-head attention vs `nn.MultiheadAttention` | 2–4 | Done 2026-11-30 (~3.3 h, 11-25 not recorded): `mha(x, W_in, b_in, W_out, b_out, n_heads, causal)` in torch layout (`x @ W.T`), split = reshape (B,T,H,d) → transpose(0,2,1,3), merge = the reverse; matches `nn.MultiheadAttention` at atol 1e-6, no-mask + causal. 4 predicted breaks seen failing (no `b_out`, causal ignored → causal test only, `W_in` without `.T` → ValueError, (B,T,d,H) interleave). Two-sentence explanation passed 2026-12-02 (3 hint rounds) → **M2 PASSED** |
 | M3 · LayerNorm, MLP, pre-norm block | 1.5–3 | Done 2026-12-19 (≥2.7 h recorded; 12-04, 12-09, 12-13, 12-16 not recorded): `layernorm` (last axis, keepdims, biased ÷N, ε=1e-5 inside √) matches `nn.LayerNorm`; `mlp` (torch layout, GELU tanh) and pre-norm `block` (`x1 = x + mha(ln(x))`, `out = x1 + mlp(ln(x1))`) match a composed torch block at atol 1e-6, causal + no-mask, output shape = input shape. `ddof=1` break predicted and seen failing (layernorm + both block tests) → **M3 DONE** |
-| M4 · backward pass + gradcheck | 6–12 | |
+| M4 · backward pass + gradcheck | 6–12 | Moved after M7 (ADR-009, 2026-12-20): order M5→M6→M7→M4→M8→M9 |
 | M5 · port to PyTorch + embeddings, LM head | 2–4 | |
 | M6 · train/eval loop, overfit one batch | 2–3 | |
 | M7 · full run, val loss < 1.7 | 2–5 | |
