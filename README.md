@@ -4,8 +4,6 @@ A decoder-only, character-level GPT trained on tiny Shakespeare. Built in NumPy 
 
 Built from first principles: no AI coding assistance and no reference code until M7 passes.
 
-Spec: Transformer From Scratch — Problem Statement (private doc)
-
 This repo is also the raw material for a future blog series or short course. It keeps the drills, my wrong answers and what finally made things click, not only the finished code.
 
 ## Progress
@@ -33,7 +31,7 @@ This repo is also the raw material for a future blog series or short course. It 
 The Step 0 sketch and all five math must-haves together are estimated at 4–7 h.
 
 **Extensions (after M9, not in the estimate):**
-- Gated DeltaNet (linear attention) in place of softmax attention: a fixed-size state per head, updated by the delta rule and a Mamba2-style decay gate. Compare it against the M9 KV cache. Source: [Raschka, LLMs from scratch, ch04 §08](https://sebastianraschka.com/llms-from-scratch/ch04/08_deltanet/). The other stretch goals are in the spec.
+- Gated DeltaNet (linear attention) in place of softmax attention: a fixed-size state per head, updated by the delta rule and a Mamba2-style decay gate. Compare it against the M9 KV cache. Source: [Raschka, LLMs from scratch, ch04 §08](https://sebastianraschka.com/llms-from-scratch/ch04/08_deltanet/).
 
 ## Layout
 
