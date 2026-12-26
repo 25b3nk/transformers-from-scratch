@@ -1,8 +1,8 @@
 # Transformers from scratch
 
-A decoder-only, character-level GPT trained on tiny Shakespeare. Built in NumPy first (attention, multi-head attention, LayerNorm, a hand-written backward pass), then ported to PyTorch (training, RoPE, sampling with a KV cache).
+Work in progress: a decoder-only, character-level GPT, to be trained on tiny Shakespeare. The plan is NumPy first (attention, multi-head attention, LayerNorm, the transformer block), then a PyTorch port and training, a hand-written backward pass, RoPE, and sampling with a KV cache. M1–M3, the NumPy part up to one transformer block, are done; the table below has the current status.
 
-Built from first principles: no AI coding assistance and no reference code until M7 passes.
+I write all the implementation code myself. Claude acts as a tutor: it outlined the milestones, quizzes me, gives hints when I ask, reviews my code and helps keep the logs, which is why the commits carry `Co-Authored-By: Claude` lines. No reference code until M7 passes.
 
 This repo is also the raw material for a future blog series or short course. It keeps the drills, my wrong answers and what finally made things click, not only the finished code.
 

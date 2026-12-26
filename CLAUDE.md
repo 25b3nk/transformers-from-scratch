@@ -2,8 +2,8 @@
 
 Bhaskar's learning repo. It builds a char-level GPT from scratch (NumPy, then PyTorch), and doubles as raw material for a future blog or short course.
 
-**Spec:** Transformer From Scratch — Problem Statement (private doc), a Claude Doc read through the Claude Docs connector. It is the source of truth for the milestones and the math must-haves.
-**Status and time tracking:** `../../_tracking/obsidian/personal/learning/transformers-from-scratch.md`
+**Spec:** "Transformer From Scratch — Problem Statement", a private Claude Doc read through the Claude Docs connector. Its link is in the "Goal + sources" line of the tracking note below; never put the link in this repo, which is public. It is the source of truth for the milestones and the math must-haves.
+**Status and time tracking:** `../../_tracking/obsidian/personal/learning/transformers-from-scratch.md` (Bhaskar's private tracking repo, not part of this one)
 
 ## Hard rules
 
@@ -27,14 +27,12 @@ Bhaskar's learning repo. It builds a char-level GPT from scratch (NumPy, then Py
 - **Missing prerequisite found** → append to `clicks.md` under `Needed first:`. These entries decide the course's chapter order.
 - **New drill set** → `drills/NN-topic-problems.md` holds problems only. `drills/NN-topic-answers.md` holds the verified answers. Keep them apart so a learner can try the problems first.
 - **Milestone or must-have done** → update the README progress table, tick the item in the spec doc, and add one line to the `_tracking` session log.
-- **End of every session** → append a row to the spec doc's "Progress log" table (Date · Item · What broke / what clicked), the same day. Use the Claude Docs tools (`read` the doc, `view` the table, `insert` a row at the table end); never web-fetch the link. This step is easy to miss, so check it before closing the session.
+- **End of every session** → append a row to the spec doc's "Progress log" table (Date · Item · What broke / what clicked), the same day. Use the Claude Docs tools (`read` the doc, `view` the table, `insert` a row at the table end); never web-fetch the doc's link. This step is easy to miss, so check it before closing the session.
 
 ## Not yet
 
 Don't build blog or course tooling (site generators, chapter restructuring, publishing setup) before M4, and ideally not before M7. The chapter order isn't known until the hard parts are done, and scaffolding now pulls effort away from learning.
 
-The repo stays private until blog work starts.
-
 ## Git
 
-Personal account `25b3nk`. Identity is set per repo (`user.name 25b3nk`, `user.email 1849217+25b3nk@users.noreply.github.com`). Remote: `git@gh:25b3nk/transformers-from-scratch.git`.
+GitHub account `25b3nk`. Identity (`user.name`, `user.email`) is already set in this repo's local git config; don't change it. Remote: `git@gh:25b3nk/transformers-from-scratch.git`.
