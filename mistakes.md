@@ -3,6 +3,10 @@
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M5: block in PyTorch, embeddings, positions, LM head
+- 2026-12-28 · M5 Q7 · Expected nan from −ln(0) → *I mixed up "infinite" with "undefined".* −ln(p) → inf as p → 0; nan comes from inf − inf or 0 × inf. `F.cross_entropy` works from logits (log-softmax), so it stays finite anyway.
+- 2026-12-28 · M5 Q7 · Said the logit variance is √128 → *right number, wrong name.* Variance = 128 (sum of C unit-variance terms); std = √128 ≈ 11.3.
+- 2026-12-28 · M5 Q6 (embedding recap) · Said the token table "does not change" → *I took "lookup table" to mean fixed.* It is a learned weight, updated in training, so it counts as VC params. The sinusoidal table is the fixed one (0 params): learned vs fixed, not table vs no table.
+- 2026-12-28 · M5 Q6 (embedding recap) · Described an embedding per token plus a weight to convert it to C values → *I split one matrix into two.* The (V, C) table is the weight; row `id` is the embedding. A one-hot times that matrix gives the same row.
 - 2026-12-21 · M5 Q5 · Said the LM head outputs (V,) → *I dropped the leading dims again (same as (T,) in Q4).* `nn.Linear` changes only the last dim, so (B, T, C) → (B, T, V): every position predicts its own next token.
 - 2026-12-21 · M5 Q5 · Said LayerNorm keeps the shape "since it is elementwise" → *right shape, wrong reason.* LN mixes all C features of a token (mean, var); γ, β are elementwise only after that.
 - 2026-12-21 · M5 Q4 (positions) · Said the position table is (T,) → *I gave one number per position, but each position adds a whole vector to a C-long embedding.* It is (T, C) and broadcasts over B.
