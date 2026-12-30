@@ -96,3 +96,7 @@ Course raw material. **Click** = the explanation that made a concept land, in my
 
 ### Needed first
 - **Sinusoidal positions** (12-21). Didn't know what they are at M5 Q4. Needed: why attention alone is order-blind, then the sin/cos table.
+
+### Clicks
+- (12-30) Causal mask and V: "the V of future token would be multiplied by 0 because causal mask would have made it so." V holds every token; the mask acts on the scores.
+- (12-30) Same token everywhere, no positions: "since V for each token is same, it can be factored out and the sum of the softmax output is 1, so it is always same value." That is why the repeated-token test catches missing positions.

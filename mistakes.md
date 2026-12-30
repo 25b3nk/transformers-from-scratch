@@ -3,6 +3,11 @@
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M5: block in PyTorch, embeddings, positions, LM head
+- 2026-12-30 · M5 Step 2 · Test 4 (positions) asserted the logits are close → *I wrote the check for the bug, not for the correct model.* It would have passed with positions missing; it needs `not`. Also forgot to unpack `(logits, loss)` and used `np.allclose` on tensors that track gradients.
+- 2026-12-30 · M5 Step 2 · Said the embedding needs float64 input (`.double()`) → *I carried over test 1's dtype rule for weights and x.* Token ids are row numbers, so they are int64; `torch.randint` gives that by default.
+- 2026-12-30 · M5 Step 2 · Said passing `targets` gives back token ids → *I mixed up what goes in with what comes out.* Targets are token ids passed in; the model returns the loss.
+- 2026-12-30 · M5 Step 2 · Param count test built `GPT` with the file's global C = 12 → *I reused the small test sizes for a number that belongs to C = 128.* A correct model would have failed.
+- 2026-12-30 · M5 Step 2 · Port test copied `W1`/`b1` into `l2`, and left out `.double()` → *I copied the l1 lines and did not change the right-hand side.* Both would have crashed.
 - 2026-12-28 · M5 Q7 · Expected nan from −ln(0) → *I mixed up "infinite" with "undefined".* −ln(p) → inf as p → 0; nan comes from inf − inf or 0 × inf. `F.cross_entropy` works from logits (log-softmax), so it stays finite anyway.
 - 2026-12-28 · M5 Q7 · Said the logit variance is √128 → *right number, wrong name.* Variance = 128 (sum of C unit-variance terms); std = √128 ≈ 11.3.
 - 2026-12-28 · M5 Q6 (embedding recap) · Said the token table "does not change" → *I took "lookup table" to mean fixed.* It is a learned weight, updated in training, so it counts as VC params. The sinusoidal table is the fixed one (0 params): learned vs fixed, not table vs no table.

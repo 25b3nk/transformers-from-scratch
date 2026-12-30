@@ -32,4 +32,10 @@ Send the predictions for a check before running anything.
 
 ## Step 2: write the tests (`tests/test_m5.py`)
 
+**DONE 2026-12-30.** Five tests: port match against the NumPy M3 `block`, param count 801,664, init loss within 0.05 of ln(65), repeated token (positions), last token changed (causal mask). All fail on the missing modules.
+
+Interface the tests fix:
+- `milestones/m5/block.py`: `Block(C, n_heads)`, always causal, with `ln1`, `ln2`, `mha.in_proj` (one packed (3C, C) weight), `mha.out_proj`, `mlp.l1`, `mlp.l2`
+- `milestones/m5/model.py`: `GPT(V, C, n_heads, L, max_T)`; `model(idx, targets=None)` returns `(logits, loss)`, loss `None` without targets
+
 ## Step 3: code
