@@ -39,3 +39,7 @@ Interface the tests fix:
 - `milestones/m5/model.py`: `GPT(V, C, n_heads, L, max_T)`; `model(idx, targets=None)` returns `(logits, loss)`, loss `None` without targets
 
 ## Step 3: code
+
+**In progress (2026-12-31).** `block.py`: `__init__` of `MLP`, `MHA` and `Block` done; 12 parameter tensors, 1,884 parameters at C = 12, which matches 12C² + 13C. No `forward` yet, so `test_block` still fails.
+
+**Next:** `MHA.forward` (always causal): shapes on paper first, from (B, T, C) back to (B, T, C). Then the `MLP` and `Block` forwards, `test_block`, and `model.py`.

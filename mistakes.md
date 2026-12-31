@@ -3,6 +3,10 @@
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M5: block in PyTorch, embeddings, positions, LM head
+- 2026-12-31 · M5 Step 3 · Said the `in_proj` weight shape is the "same" as `nn.Linear(C, 3C)` → *I read the weight shape off the constructor arguments.* `nn.Linear(in, out)` stores its weight as (out, in), so it is (3C, C). `out_proj` is square, so it hides this.
+- 2026-12-31 · M5 Step 3 · No `super().__init__()` in any of the three modules → *I assigned layers before `nn.Module` was set up.* It crashes at the first layer: "cannot assign module before Module.__init__() call".
+- 2026-12-31 · M5 Step 3 · Assigned `self.ln1` twice, so there was no `ln2` → *I copied the line and did not change the name.* Same slip as the 12-30 `W1`/`b1` copy.
+- 2026-12-31 · M5 Step 3 · Hardcoded `dtype=torch.float64` in every layer → *I put the test's dtype into the model.* The test already calls `.double()`; the full model runs in float32.
 - 2026-12-30 · M5 Step 2 · Test 4 (positions) asserted the logits are close → *I wrote the check for the bug, not for the correct model.* It would have passed with positions missing; it needs `not`. Also forgot to unpack `(logits, loss)` and used `np.allclose` on tensors that track gradients.
 - 2026-12-30 · M5 Step 2 · Said the embedding needs float64 input (`.double()`) → *I carried over test 1's dtype rule for weights and x.* Token ids are row numbers, so they are int64; `torch.randint` gives that by default.
 - 2026-12-30 · M5 Step 2 · Said passing `targets` gives back token ids → *I mixed up what goes in with what comes out.* Targets are token ids passed in; the model returns the loss.
