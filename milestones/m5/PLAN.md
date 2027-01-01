@@ -40,6 +40,6 @@ Interface the tests fix:
 
 ## Step 3: code
 
-**In progress (2026-12-31).** `block.py`: `__init__` of `MLP`, `MHA` and `Block` done; 12 parameter tensors, 1,884 parameters at C = 12, which matches 12C² + 13C. No `forward` yet, so `test_block` still fails.
+**In progress (started 2026-12-31).** `block.py` **done 2027-01-01**: `MLP`, `MHA` and `Block` forwards written, `test_block` passes (matches the NumPy M3 `block`, causal, atol 1e-6). 12 parameter tensors, 1,884 parameters at C = 12, which matches 12C² + 13C. The other four M5 tests fail only because `model.py` doesn't exist yet.
 
-**Next:** `MHA.forward` (always causal): shapes on paper first, from (B, T, C) back to (B, T, C). Then the `MLP` and `Block` forwards, `test_block`, and `model.py`.
+**Next:** `model.py`, starting with `GPT.__init__`: token embedding, sinusoidal position buffer, L blocks, `ln_f`, tied `lm_head`, init std 0.02.

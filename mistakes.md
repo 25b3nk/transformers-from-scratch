@@ -3,6 +3,12 @@
 Format: date · item · what I said → *why my rule was wrong*. Newest first.
 
 ## M5: block in PyTorch, embeddings, positions, LM head
+- 2027-01-01 · M5 Step 3 · `scores.masked_fill(mask, -inf)` on its own line → *I took it for an in-place change; it returns a new tensor.* The result was dropped, so there was no causal mask and every shape still matched. Predicted right: it passes silently.
+- 2027-01-01 · M5 Step 3 · Passed `attn` (B, H, T, d) straight to `out_proj` → *I skipped the merge step I had on paper (transpose, then reshape to B, T, C).* `out_proj` raises, as I predicted.
+- 2027-01-01 · M5 Step 3 (paper) · Split q, k, v with `out[:, :, 0]`, `1`, `2` → *I indexed single channels instead of slicing C of them.* That gives (B, T), one number per token.
+- 2027-01-01 · M5 Step 3 (paper) · Wrote attention with no heads, no causal mask, √C and `k.T` → *I wrote the single-head formula from memory.* With heads the scale is √d, and only the last two axes of k are swapped.
+- 2027-01-01 · M5 Step 3 (paper) · Said "reshape" k to (B, H, d, T) → *I named the operation by its output shape.* It is a transpose; a reshape gives the same shape with scrambled values.
+- 2027-01-01 · M5 Step 3 · Left the shape comments and asserts out of the first drafts again → *I treat them as cleanup, not as part of writing the line.* A comment on the `attn` line would have shown the missing merge.
 - 2026-12-31 · M5 Step 3 · Said the `in_proj` weight shape is the "same" as `nn.Linear(C, 3C)` → *I read the weight shape off the constructor arguments.* `nn.Linear(in, out)` stores its weight as (out, in), so it is (3C, C). `out_proj` is square, so it hides this.
 - 2026-12-31 · M5 Step 3 · No `super().__init__()` in any of the three modules → *I assigned layers before `nn.Module` was set up.* It crashes at the first layer: "cannot assign module before Module.__init__() call".
 - 2026-12-31 · M5 Step 3 · Assigned `self.ln1` twice, so there was no `ln2` → *I copied the line and did not change the name.* Same slip as the 12-30 `W1`/`b1` copy.
